@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import PostRow from "@/components/PostRow";
-import { filterPosts, getAllPosts, type Category } from "@/lib/posts";
+import { canonicalTag, getAllPosts, getFilteredPosts, type Category } from "@/lib/posts";
 import { t } from "@/lib/i18n";
 import { getLang } from "@/lib/lang-server";
 import { pageMeta } from "@/lib/site";
@@ -22,13 +22,14 @@ export function generateMetadata({
   const lang = getLang();
   const d = t(lang);
   const tag = one(searchParams.tag);
-  const posts = filterPosts(getAllPosts(lang), tag);
+  // Same count the sitemap uses, so a listed URL is never also noindexed.
+  const posts = tag ? getFilteredPosts(tag, "en") : [];
   const label = tag && tag in d.categories ? d.categories[tag as keyof typeof d.categories] : tag;
   return pageMeta({
     title: label ? `${label}` : d.writing.title,
     description:
       "Every post by Iris Luan: AI product case studies, GEO and SEO experiments, notes, travel journals, and side projects, in English and Chinese.",
-    path: tag ? `/writing?tag=${encodeURIComponent(tag)}` : "/writing",
+    path: tag ? `/writing?tag=${encodeURIComponent(canonicalTag(tag))}` : "/writing",
     noindex: Boolean(tag) && posts.length < 2
   });
 }
@@ -42,7 +43,7 @@ export default function WritingPage({
   const d = t(lang);
   const tag = one(searchParams.tag);
   const all = getAllPosts(lang);
-  const matched = tag ? filterPosts(all, tag) : all;
+  const matched = tag ? getFilteredPosts(tag, lang) : all;
   const posts = tag && matched.length === 0 ? all : matched;
   const activeFilter = tag && matched.length > 0 && (FILTERS as string[]).includes(tag) ? tag : undefined;
 

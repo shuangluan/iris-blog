@@ -183,10 +183,34 @@ function sameTag(a: string, b: string) {
   return a === b || a.toLowerCase() === b.toLowerCase();
 }
 
+function matchesFilter(p: PostMeta, tag: string) {
+  return p.category === tag || p.tags.some((item) => sameTag(item, tag));
+}
+
+/**
+ * One spelling per filter (Verbatim vs verbatim match the same posts), so each
+ * filter has a single canonical /writing?tag= URL. Uses the most-used spelling.
+ */
+export function canonicalTag(tag: string): string {
+  if (visibleSorted().some((p) => p.category === tag)) return tag;
+  return getAllTags().find((t) => sameTag(t.tag, tag))?.tag ?? tag;
+}
+
 export function filterPosts(posts: PostMeta[], tag?: string): PostMeta[] {
   if (!tag) return posts;
-  return posts.filter(
-    (p) => p.category === tag || p.tags.some((item) => sameTag(item, tag))
+  return posts.filter((p) => matchesFilter(p, tag));
+}
+
+/**
+ * Posts for a /writing?tag= filter. Filters before collapsing translated pairs,
+ * because tags differ per language (写作 vs writing): filtering the collapsed
+ * English list would leave a Chinese tag empty in the English UI, which is
+ * what crawlers see.
+ */
+export function getFilteredPosts(tag: string, lang?: Lang): PostMeta[] {
+  return collapse(
+    visibleSorted().filter((p) => matchesFilter(p, tag)),
+    lang
   );
 }
 

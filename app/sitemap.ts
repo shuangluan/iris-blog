@@ -1,5 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts, getAllTags, getPostsByTag, getTranslation } from "@/lib/posts";
+import {
+  canonicalTag,
+  getAllPosts,
+  getAllTags,
+  getFilteredPosts,
+  getTranslation
+} from "@/lib/posts";
 import { HREFLANG } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/site";
 
@@ -24,12 +30,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  // Tag filters with 2+ posts. Single-post filters stay noindex on /writing.
-  const tagEntries = getAllTags()
-    .filter(({ tag }) => getPostsByTag(tag, "en").length >= 2)
-    .map(({ tag }) => ({
+  // Category and tag filters with 2+ posts, counted the same way /writing
+  // decides noindex. Single-post filters stay noindex and out of the sitemap.
+  const filters = [
+    ...new Set(
+      [...posts.map((p) => p.category), ...getAllTags().map(({ tag }) => tag)].map(canonicalTag)
+    )
+  ];
+  const tagEntries = filters
+    .map((tag) => ({ tag, list: getFilteredPosts(tag, "en") }))
+    .filter(({ list }) => list.length >= 2)
+    .map(({ tag, list }) => ({
       url: absoluteUrl(`/writing?tag=${encodeURIComponent(tag)}`),
-      lastModified: new Date(getPostsByTag(tag)[0].date),
+      lastModified: new Date(list[0].date),
       changeFrequency: "weekly" as const,
       priority: 0.4
     }));
