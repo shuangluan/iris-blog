@@ -1,3 +1,4 @@
+import { ChromeBox } from "./ChromeBox";
 import VisitorBadge from "./VisitorBadge";
 import { t, type Lang } from "@/lib/i18n";
 
@@ -6,7 +7,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
-      <div className="measure footer-grid">
+      <ChromeBox className="measure footer-grid" wideClass="chrome-wide">
         <div>
           <p className="footer-word">iris.luan</p>
           <p className="quiet">{d.footer.tagline}</p>
@@ -32,7 +33,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <p className="quiet">{d.footer.built(year)}</p>
           <VisitorBadge label={d.footer.readers} />
         </div>
-      </div>
+      </ChromeBox>
     </footer>
   );
 }

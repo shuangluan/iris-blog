@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { t, type Lang } from "@/lib/i18n";
 import { navCurrent } from "@/lib/nav";
+import { ChromeBox } from "./ChromeBox";
 import LangToggle from "./LangToggle";
 
 /**
@@ -34,7 +35,7 @@ export default function Nav({ lang, from }: { lang: Lang; from: string }) {
     });
   return (
     <header className="site-header">
-      <div className="site-header-inner">
+      <ChromeBox className="site-header-inner" wideClass="chrome-wide">
         <Link href="/" className="wordmark">
           iris.luan
         </Link>
@@ -51,7 +52,7 @@ export default function Nav({ lang, from }: { lang: Lang; from: string }) {
             </nav>
           </details>
         </div>
-      </div>
+      </ChromeBox>
     </header>
   );
 }

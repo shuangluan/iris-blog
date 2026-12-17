@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CountUp } from "@/components/CountUp";
 import { ContribGrid } from "@/components/ContribGrid";
+import { YearPostList } from "@/components/YearPostList";
 import { YearSlot } from "@/components/YearSlot";
 import github from "@/data/github-2026.json";
-import { t, monthYear, kickerDate, type Lang } from "@/lib/i18n";
+import { t, monthYear, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang-server";
 import { PROJECTS } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
-import { textLang, titleClass } from "@/lib/text";
 import { dayLabel, dayRange, getYearReview, monthName } from "@/lib/year2026";
 
 /** Iris: replace this one line. */
@@ -60,6 +60,10 @@ export default function Year2026Page() {
     undefined
   );
   const maxColumn = topColumn?.count ?? 1;
+  const busiestPosts =
+    year.months.find((group) => group.year === year.busiest.year && group.month === year.busiest.month)
+      ?.posts ?? [];
+  const category = (cat: (typeof year.columns)[number]["category"]) => d.categories[cat];
 
   return (
     <div className="yir">
@@ -70,7 +74,7 @@ export default function Year2026Page() {
       </section>
 
       <section className="yir-spread">
-        <div className="yir-figure">
+        <div className="yir-figure yir-sticky">
           <div className="yir-drift">
             <p className="yir-num">
               <CountUp value={year.pieces} />
@@ -83,22 +87,7 @@ export default function Year2026Page() {
           {year.months.map((group) => (
             <section key={`${group.year}-${group.month}`} className="yir-month-group">
               <h3 className="yir-month-label">{monthYear(`${group.year}-${String(group.month).padStart(2, "0")}-01`, lang)}</h3>
-              <ul className="yir-posts">
-                {group.posts.map((post) => (
-                  <li key={post.slug} className="yir-post">
-                    <Link
-                      href={`/posts/${post.slug}`}
-                      className={titleClass("yir-post-title", post.title)}
-                      lang={textLang(post.title, lang)}
-                    >
-                      {post.title}
-                    </Link>
-                    <p className="yir-post-meta">
-                      {d.categories[post.category]} · {kickerDate(post.date, lang)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              <YearPostList posts={group.posts} lang={lang} category={category} />
             </section>
           ))}
         </div>
@@ -117,15 +106,15 @@ export default function Year2026Page() {
           <h2 className="yir-label">{r.columns}</h2>
           <ul className="yir-bars">
             {year.columns.map((column) => (
-              <li key={column.category} className="yir-bar-row">
-                <p className="yir-bar-name">
-                  <span>{d.categories[column.category]}</span>
-                  <span>{column.count}</span>
-                </p>
-                <div
-                  className="yir-bar"
-                  style={{ ["--w" as string]: String(column.count / maxColumn) }}
-                />
+              <li key={column.category} className="yir-bar-line">
+                <span className="yir-bar-label">{d.categories[column.category]}</span>
+                <span className="yir-bar-track">
+                  <span
+                    className="yir-bar"
+                    style={{ ["--w" as string]: String(column.count / maxColumn) }}
+                  />
+                  <span className="yir-bar-count">{column.count}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -140,14 +129,8 @@ export default function Year2026Page() {
           </div>
         </div>
         <div className="yir-list">
-          <p className="yir-stat">
-            <CountUp value={year.busiest.count} />
-            <span>{r.postsWord}</span>
-          </p>
-          <p className="yir-stat">
-            <CountUp value={year.readingMinutes} />
-            <span>{r.minutesWord}</span>
-          </p>
+          <YearPostList posts={busiestPosts} lang={lang} category={category} />
+          <p className="yir-reading">{r.readingLine(year.readingMinutes)}</p>
         </div>
       </section>
 
@@ -190,7 +173,7 @@ export default function Year2026Page() {
         </ul>
       </section>
 
-      <section className="yir-spread">
+      <section className="yir-spread yir-github">
         <div className="yir-figure">
           <div className="yir-drift">
             <p className="yir-num">

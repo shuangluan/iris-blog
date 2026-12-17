@@ -5,9 +5,10 @@ import type { Lang } from "@/lib/i18n";
 type Cell = { date: string; count: number; level: number } | null;
 
 const ROWS = github.rows as Cell[][];
-const CELL = 10;
+const CELL = 12;
 const GAP = 3;
 const STEP = CELL + GAP;
+const BUSIEST = github.busiestDay.date;
 
 function monthSpans(rows: Cell[][]) {
   const spans: { month: number; weeks: number }[] = [];
@@ -44,6 +45,8 @@ export function ContribGrid({ lang, label }: { lang: Lang; label: string }) {
 
   return (
     <figure className="yir-cal">
+      <div className="yir-cal-scroll">
+      <div className="yir-cal-inner">
       <div className="yir-cal-months" aria-hidden="true">
         {spans.map((span) => (
           <span key={span.month} style={{ flex: span.weeks }}>
@@ -70,7 +73,9 @@ export function ContribGrid({ lang, label }: { lang: Lang; label: string }) {
                   y={rowIndex * STEP}
                   width={CELL}
                   height={CELL}
-                  className={`yir-cell yir-lv${cell.level}`}
+                  className={
+                    cell.date === BUSIEST ? "yir-cell yir-busiest" : `yir-cell yir-lv${cell.level}`
+                  }
                   data-date={cell.date}
                   data-count={cell.count}
                 >
@@ -85,6 +90,8 @@ export function ContribGrid({ lang, label }: { lang: Lang; label: string }) {
           </g>
         ))}
       </svg>
+      </div>
+      </div>
     </figure>
   );
 }
