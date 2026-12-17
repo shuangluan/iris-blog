@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CountUp } from "@/components/CountUp";
 import { ContribGrid } from "@/components/ContribGrid";
 import { YearPostList } from "@/components/YearPostList";
 import { YearSlot } from "@/components/YearSlot";
@@ -31,10 +30,13 @@ function pick(lang: Lang, copy: { en: string; zh: string }) {
   return lang === "zh" ? copy.zh : copy.en;
 }
 
-function MotionLine({ i, children }: { i: number; children: React.ReactNode }) {
+function MotionLine({ i, rule = false, children }: { i: number; rule?: boolean; children: React.ReactNode }) {
   return (
     <span className="yir-line" style={{ ["--i" as string]: String(i) }}>
-      <span>{children}</span>
+      <span className="yir-row">
+        {rule ? <span className="yir-join" aria-hidden="true" /> : null}
+        {children}
+      </span>
     </span>
   );
 }
@@ -118,9 +120,7 @@ export default function Year2026Page() {
           <p className="yir-ghost" aria-hidden="true">
             {year.pieces}
           </p>
-          <p className="yir-num yir-reveal">
-            <CountUp value={year.pieces} />
-          </p>
+          <p className="yir-num yir-reveal">{year.pieces}</p>
           <h2 className="yir-caption">{r.writing}</h2>
           <p className="yir-aside">{r.pagesLine(year.pages, year.bilingual)}</p>
         </div>
@@ -140,9 +140,7 @@ export default function Year2026Page() {
 
       <section className="yir-spread">
         <div className="yir-figure">
-          <p className="yir-num yir-reveal">
-            <CountUp value={topColumn?.count ?? 0} />
-          </p>
+          <p className="yir-num yir-reveal">{topColumn?.count ?? 0}</p>
           <h2 className="yir-caption">{topColumn ? d.categories[topColumn.category] : r.columns}</h2>
         </div>
         <div className="yir-list">
@@ -189,18 +187,15 @@ export default function Year2026Page() {
 
       <section className="yir-spread">
         <div className="yir-figure">
-          <p className="yir-num yir-reveal">
-            <CountUp value={projects.length} />
-          </p>
+          <p className="yir-num yir-reveal">{projects.length}</p>
           <h2 className="yir-caption">{r.projects}</h2>
         </div>
         <ul className="yir-list yir-projects">
           {projects.map((project, index) => {
             const external = project.url?.startsWith("http");
             return (
-              <li key={project.id} className="yir-project" style={{ ["--i" as string]: String(index) }}>
-                <span className="yir-join" aria-hidden="true" />
-                <MotionLine i={index}>
+              <li key={project.id} className="yir-project">
+                <MotionLine i={index} rule>
                   <h3 className="yir-project-name">
                     {project.url ? (
                       <a
@@ -214,13 +209,13 @@ export default function Year2026Page() {
                       project.name[lang]
                     )}
                   </h3>
+                  {project.oneLine ? <p className="yir-one">{project.oneLine[lang]}</p> : null}
+                  <p className="yir-meta">
+                    {project.role ? project.role[lang] : null}
+                    {project.role && project.period ? " · " : null}
+                    {project.period ? project.period[lang] : null}
+                  </p>
                 </MotionLine>
-                {project.oneLine ? <p className="yir-one yir-late">{project.oneLine[lang]}</p> : null}
-                <p className="yir-meta yir-late">
-                  {project.role ? project.role[lang] : null}
-                  {project.role && project.period ? " · " : null}
-                  {project.period ? project.period[lang] : null}
-                </p>
               </li>
             );
           })}
@@ -231,9 +226,7 @@ export default function Year2026Page() {
         <div className="yir-stage">
           <div className="yir-figure">
             <p className="yir-num yir-swap">
-              <span className="yir-swap-fill">
-                <CountUp value={github.contributions} />
-              </span>
+              <span className="yir-swap-fill">{github.contributions}</span>
               <span className="yir-swap-line" aria-hidden="true">
                 {github.contributions}
               </span>
@@ -245,7 +238,9 @@ export default function Year2026Page() {
             <ul className="yir-facts">
               {facts.map((fact, index) => (
                 <li key={fact}>
-                  <MotionLine i={index}>{fact}</MotionLine>
+                  <MotionLine i={index} rule>
+                    {fact}
+                  </MotionLine>
                 </li>
               ))}
             </ul>

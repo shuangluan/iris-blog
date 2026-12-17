@@ -21,7 +21,8 @@ export function YearPostList({
       {posts.map((post, index) => (
         <li key={post.slug} className="yir-post">
           <span className="yir-line" style={{ ["--i" as string]: String(start + index) }}>
-            <span>
+            <span className="yir-row">
+              <span className="yir-join" aria-hidden="true" />
               <Link
                 href={`/posts/${post.slug}`}
                 className={titleClass("yir-post-title", post.title)}

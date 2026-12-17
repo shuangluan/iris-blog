@@ -1560,7 +1560,9 @@ html:lang(en) .motto { font-style: italic; }
 
 .yir-swap { position: relative; display: inline-block; max-width: 100%; }
 .yir-swap-fill { display: inline-block; max-width: 100%; }
+.yir-line { display: block; }
 .yir-line > * { display: block; }
+.yir-row { display: block; padding: 0.7rem 0 0.15rem; }
 .yir-swap-line {
   position: absolute;
   inset: 0;
@@ -1614,10 +1616,8 @@ html:lang(en) .motto { font-style: italic; }
 .yir-join {
   display: block;
   height: 1px;
-  margin-bottom: 0.7rem;
+  margin: 0 0 0.7rem;
   background: var(--hairline);
-  transform-origin: left center;
-  transform: scaleX(1);
 }
 
 .yir-list { min-width: 0; }
@@ -1643,12 +1643,13 @@ html:lang(en) .motto { font-style: italic; }
   padding: 0;
 }
 
-.yir-post {
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--hairline);
+.yir-post,
+.yir-project,
+.yir-facts li {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-
-.yir-project { padding: 0.85rem 0 0.15rem; }
 
 .yir-bar-line {
   display: grid;
@@ -1707,9 +1708,6 @@ html:lang(en) .motto { font-style: italic; }
 
 .yir-facts li {
   display: block;
-  margin: 0;
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--hairline);
   font-family: var(--font-sans);
   font-size: var(--step--1);
   line-height: 1.4;
@@ -1821,6 +1819,11 @@ html:lang(en) .motto { font-style: italic; }
 
 @supports ((animation-timeline: view()) and (animation-timeline: scroll())) {
   @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .yir-line {
+      overflow: clip;
+      clip-path: inset(0);
+      contain: paint;
+    }
     .yir-line > * {
       animation: yir-nudge linear both;
       animation-timeline: view();
@@ -1847,13 +1850,10 @@ html:lang(en) .motto { font-style: italic; }
       top: var(--header-h);
       z-index: 0;
       height: calc(100svh - var(--header-h));
-      align-content: center;
+      align-content: safe center;
       padding-block: clamp(2rem, 5vw, 4rem);
       overflow: clip;
     }
-
-    .yir-october .yir-stage,
-    .yir-github .yir-stage { align-content: start; }
 
     .yir-cover .yir-ch-a {
       animation: yir-ch-near linear both;
@@ -1917,7 +1917,11 @@ html:lang(en) .motto { font-style: italic; }
       animation-range: entry calc(var(--i, 0) * 6%) cover calc(30% + var(--i, 0) * 6%);
     }
 
-    .yir-line { overflow: clip; }
+    .yir-line {
+      overflow: clip;
+      clip-path: inset(0);
+      contain: paint;
+    }
 
     .yir-fore {
       animation: yir-pass linear both;
@@ -1945,18 +1949,6 @@ html:lang(en) .motto { font-style: italic; }
 
     .yir-project .yir-line > * {
       animation: yir-line-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 10%);
-    }
-
-    .yir-late {
-      animation: yir-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(8% + var(--i, 0) * 10%) cover calc(38% + var(--i, 0) * 10%);
-    }
-
-    .yir-join {
-      animation: yir-draw linear both;
       animation-timeline: view();
       animation-range: entry calc(var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 10%);
     }
