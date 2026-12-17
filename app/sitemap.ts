@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/projects"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/services"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/2026"), changeFrequency: "yearly", priority: 0.7 },
     ...postEntries,
     ...tagEntries
   ];

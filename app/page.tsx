@@ -53,6 +53,9 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <header className="mast">
         <div className="mast-inner">
+          <p className="mast-review">
+            <Link href="/2026">{d.review.homeLink}</Link>
+          </p>
           <h1 className="mast-name">Iris Luan</h1>
           <div className="mast-rule" />
           <div className="mast-meta">
