@@ -1455,20 +1455,38 @@ html:lang(en) .motto { font-style: italic; }
 }
 
 .yir-spread {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   padding-block: clamp(4rem, 8vw, 8rem);
-  border-top: 1px solid var(--ink);
+  background: var(--paper);
 }
 
-.yir-cover {
-  border-top: 0;
-  padding-top: 0;
-  padding-bottom: 0;
+.yir-spread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(1);
 }
 
-.yir-cover + .yir-spread { border-top: 0; }
+.yir-cover { padding-top: 0; padding-bottom: 0; }
+.yir-cover::before,
+.yir-cover + .yir-spread::before { content: none; }
+
+.yir-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
 
 .yir-year,
 .yir-num,
@@ -1536,6 +1554,70 @@ html:lang(en) .motto { font-style: italic; }
   height: 3px;
   margin-top: 0.85rem;
   background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.yir-swap { position: relative; display: inline-block; max-width: 100%; }
+.yir-swap-fill { display: inline-block; max-width: 100%; }
+.yir-line > * { display: block; }
+.yir-swap-line {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.yir-ch { display: inline-block; }
+
+.yir-figure { position: relative; }
+
+.yir-ghost,
+.yir-bgnum {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  pointer-events: none;
+  user-select: none;
+}
+
+.yir-ghost {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  font-size: calc(clamp(5rem, 14vw, 9rem) * 1.6);
+  line-height: 0.85;
+}
+
+.yir-num,
+.yir-caption,
+.yir-aside { position: relative; z-index: 1; }
+
+.yir-bgnum {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 0;
+  font-size: clamp(18rem, 48vw, 40rem);
+  line-height: 0.8;
+}
+
+.yir-october .yir-figure,
+.yir-october .yir-list { position: relative; z-index: 1; }
+
+.yir-join {
+  display: block;
+  height: 1px;
+  margin-bottom: 0.7rem;
+  background: var(--hairline);
+  transform-origin: left center;
+  transform: scaleX(1);
 }
 
 .yir-list { min-width: 0; }
@@ -1561,11 +1643,12 @@ html:lang(en) .motto { font-style: italic; }
   padding: 0;
 }
 
-.yir-post,
-.yir-project {
+.yir-post {
   padding: 0.7rem 0;
   border-top: 1px solid var(--hairline);
 }
+
+.yir-project { padding: 0.85rem 0 0.15rem; }
 
 .yir-bar-line {
   display: grid;
@@ -1700,7 +1783,14 @@ html:lang(en) .motto { font-style: italic; }
 }
 
 @media (min-width: 640px) {
-  .yir-spread {
+  .yir-spread:not(.yir-scene) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .yir-stage {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     column-gap: clamp(2rem, 5vw, 4.5rem);
@@ -1713,20 +1803,15 @@ html:lang(en) .motto { font-style: italic; }
     align-self: start;
   }
 
-  .yir-github {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .yir-cover {
+  .yir-cover .yir-stage {
     grid-template-columns: max-content minmax(12rem, 1fr);
     column-gap: 2rem;
     align-items: end;
-    align-content: start;
   }
 
   .yir-year { width: max-content; }
 
-  .yir-rule {
+  .yir-cover .yir-rule {
     grid-column: 1 / -1;
     margin-top: 1.35rem;
   }
@@ -1734,66 +1819,210 @@ html:lang(en) .motto { font-style: italic; }
   .yir-cover .yir-slot { margin: 0 0 0.4rem; }
 }
 
-@supports (animation-timeline: view()) {
-  @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
-    .yir-year {
-      animation: yir-year-drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    .yir-rule {
-      animation: yir-rule-drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    .yir-drift {
-      animation: yir-side linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .yir-bar {
-      animation: yir-bar-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
-    }
-
-    .yir-week {
-      animation: yir-fade 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: calc(var(--i) * 10ms);
+@supports ((animation-timeline: view()) and (animation-timeline: scroll())) {
+  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .yir-line > * {
+      animation: yir-nudge linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
     }
   }
+
+  @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+    .yir-spread::before {
+      animation: yir-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .yir-scene {
+      display: block;
+      padding-block: 0;
+      height: calc(100svh + var(--pin, 100svh));
+      view-timeline: --scene block;
+    }
+
+    .yir-stage {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 0;
+      height: calc(100svh - var(--header-h));
+      align-content: center;
+      padding-block: clamp(2rem, 5vw, 4rem);
+      overflow: clip;
+    }
+
+    .yir-october .yir-stage,
+    .yir-github .yir-stage { align-content: start; }
+
+    .yir-cover .yir-ch-a {
+      animation: yir-ch-near linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .yir-cover .yir-ch-b {
+      animation: yir-ch-far linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .yir-cover .yir-swap-fill {
+      animation: yir-wipe linear both;
+      animation-timeline: --scene;
+      animation-range: contain 60% contain 100%;
+    }
+
+    .yir-october .yir-swap-fill {
+      animation: yir-wipe linear both;
+      animation-timeline: --scene;
+      animation-range: contain 20% contain 80%;
+    }
+
+    .yir-github .yir-swap-fill {
+      animation: yir-wipe linear both;
+      animation-timeline: --scene;
+      animation-range: contain 30% contain 90%;
+    }
+
+    .yir-swap-line { visibility: visible; }
+
+    .yir-cover .yir-rule {
+      animation: yir-draw linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain 40%;
+    }
+
+    .yir-ghost {
+      animation: yir-ghost linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .yir-bgnum {
+      animation: yir-bgshift linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .yir-reveal {
+      animation: yir-uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    .yir-month-group .yir-line > * {
+      animation: yir-line-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) cover calc(30% + var(--i, 0) * 6%);
+    }
+
+    .yir-line { overflow: clip; }
+
+    .yir-fore {
+      animation: yir-pass linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .yir-fore .yir-line > * {
+      animation: yir-line-in linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--i, 0) * 4%) contain calc(22% + var(--i, 0) * 4%);
+    }
+
+    .yir-bar {
+      animation: yir-bar-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--i, 0) * 8%) cover calc(40% + var(--i, 0) * 8%);
+    }
+
+    .yir-bar-count {
+      animation: yir-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(34% + var(--i, 0) * 8%) cover calc(48% + var(--i, 0) * 8%);
+    }
+
+    .yir-project .yir-line > * {
+      animation: yir-line-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 10%);
+    }
+
+    .yir-late {
+      animation: yir-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(8% + var(--i, 0) * 10%) cover calc(38% + var(--i, 0) * 10%);
+    }
+
+    .yir-join {
+      animation: yir-draw linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 10%);
+    }
+
+    .yir-github .yir-line > * {
+      animation: yir-line-in linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--i, 0) * 5%) contain calc(16% + var(--i, 0) * 5%);
+    }
+
+    .yir-github .yir-grid {
+      overflow: visible;
+      animation: yir-unveil linear both;
+      animation-timeline: --scene;
+      animation-range: contain 10% contain 70%;
+    }
+
+    .yir-github .yir-busiest {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: yir-pop linear both;
+      animation-timeline: --scene;
+      animation-range: contain 72% contain 85%;
+    }
+
+    .yir-back {
+      animation: yir-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
 }
 
-@keyframes yir-year-drift {
+@keyframes yir-ch-near {
   from { transform: translateY(0); }
-  to { transform: translateY(-8%); }
+  to { transform: translateY(-6svh); }
 }
-
-@keyframes yir-rule-drift {
+@keyframes yir-ch-far {
   from { transform: translateY(0); }
-  to { transform: translateY(18px); }
+  to { transform: translateY(-16svh); }
 }
-
-@keyframes yir-side {
-  from { transform: translateY(6%); }
-  to { transform: translateY(-6%); }
+@keyframes yir-wipe {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
 }
-
-@keyframes yir-bar-in {
-  from { transform: scaleX(0.04); }
-  to { transform: scaleX(1); }
+@keyframes yir-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes yir-ghost { from { transform: translateX(-8vw); } to { transform: translateX(8vw); } }
+@keyframes yir-bgshift { from { transform: translateX(10vw); } to { transform: translateX(-10vw); } }
+@keyframes yir-uncover { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes yir-line-in { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes yir-pass { from { transform: translateY(12svh); } to { transform: translateY(-12svh); } }
+@keyframes yir-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes yir-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes yir-unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes yir-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.6); }
+  100% { transform: scale(1); }
 }
-
-@keyframes yir-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes yir-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes yir-nudge {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @view-transition {
@@ -1810,15 +2039,77 @@ html:lang(en) .motto { font-style: italic; }
     scroll-behavior: auto !important;
   }
 
-  .yir-year,
-  .yir-rule,
-  .yir-drift,
-  .yir-bar,
-  .yir-week {
-    animation: none !important;
+  .yir-scene { height: auto !important; }
+  .yir-stage {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
   }
+  .yir-sticky { position: static !important; }
+  .yir-swap-line { visibility: hidden !important; }
+  .yir-swap-fill,
+  .yir-ch,
+  .yir-line,
+  .yir-line > *,
+  .yir-grid,
+  .yir-bar,
+  .yir-bar-count,
+  .yir-busiest,
+  .yir-ghost,
+  .yir-bgnum,
+  .yir-fore,
+  .yir-back,
+  .yir-join,
+  .yir-late,
+  .yir-reveal,
+  .yir-rule,
+  .yir-spread::before {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  .yir-bar,
+  .yir-rule,
+  .yir-join,
+  .yir-spread::before { transform: scaleX(1) !important; }
 
   @view-transition {
     navigation: none;
   }
+}
+
+@media (scripting: none) {
+  .yir-scene { height: auto !important; }
+  .yir-stage {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .yir-sticky { position: static !important; }
+  .yir-swap-line { visibility: hidden !important; }
+  .yir-swap-fill,
+  .yir-ch,
+  .yir-line,
+  .yir-line > *,
+  .yir-grid,
+  .yir-bar,
+  .yir-bar-count,
+  .yir-busiest,
+  .yir-ghost,
+  .yir-bgnum,
+  .yir-fore,
+  .yir-back,
+  .yir-join,
+  .yir-late,
+  .yir-reveal,
+  .yir-rule,
+  .yir-spread::before {
+    animation: none !important;
+    clip-path: none !important;
+  }
+  .yir-bar,
+  .yir-rule,
+  .yir-join,
+  .yir-spread::before { transform: scaleX(1) !important; }
+  .yir-line { overflow: visible !important; }
 }
