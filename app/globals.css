@@ -1651,14 +1651,35 @@ html:lang(en) .motto { font-style: italic; }
 .yir-october .yir-list { position: relative; z-index: 1; }
 
 /* Ink sheet. Tokens swap in dark mode, so this screen becomes the light
-   block on a dark page — a clearer break than a slightly lighter ink. */
+   block on a dark page — a clearer break than a slightly lighter ink.
+   The bleed is horizontal only. A spread radius would also paint a full
+   viewport of empty ink above and below the sheet. */
 .yir-october {
   z-index: 2;
+  background: transparent;
+  color: var(--paper);
+}
+.yir-october .yir-stage {
+  position: relative;
+  z-index: 1;
   background: var(--ink);
   color: var(--paper);
-  box-shadow: 0 0 0 100vw var(--ink);
 }
-.yir-october .yir-stage { background: var(--ink); color: var(--paper); }
+/* Full-viewport width, and only as tall as the element itself. */
+.yir-october .yir-stage::after,
+.yir-october ~ .yir-spread::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.yir-october .yir-stage::after { background: var(--ink); }
+.yir-october ~ .yir-spread::after { background: var(--paper); }
 .yir-october .yir-month,
 .yir-october .yir-caption,
 .yir-october .yir-post-title,
@@ -1676,7 +1697,10 @@ html:lang(en) .motto { font-style: italic; }
 .yir-october .yir-join { background: color-mix(in srgb, var(--paper) 42%, transparent); }
 .yir-october::before { background: transparent; }
 .yir-october a:focus-visible { outline-color: var(--paper); }
-.yir-october ~ .yir-spread { z-index: 3; }
+.yir-october ~ .yir-spread {
+  z-index: 3;
+  background: var(--paper);
+}
 
 .yir-join {
   display: block;
@@ -2000,10 +2024,28 @@ html:lang(en) .motto { font-style: italic; }
       animation-range: 0% 4%;
     }
 
-    .yir-october .yir-line > * {
-      animation: yir-line-in linear both;
+    /* October is as tall as its copy, so the list is never clipped. The
+       sheet and the copy rise together and cover the viewport in about 60svh. */
+    .yir-october.yir-scene {
+      height: auto;
+      background: transparent;
+    }
+
+    .yir-october .yir-stage {
+      position: relative;
+      top: auto;
+      z-index: 1;
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      align-content: start;
+      background: var(--ink);
+    }
+
+    .yir-october .yir-rise {
+      animation: yir-sheet linear;
       animation-timeline: --scene;
-      animation-range: contain 0% contain 20%;
+      animation-range: cover 0% contain 0%;
     }
 
     .yir-bar {
@@ -2053,6 +2095,11 @@ html:lang(en) .motto { font-style: italic; }
   }
 }
 
+@keyframes yir-sheet {
+  0% { transform: translateY(0); }
+  60% { transform: translateY(-40svh); }
+  100% { transform: translateY(0); }
+}
 @keyframes yir-ch-near {
   from { transform: translateY(0); }
   to { transform: translateY(-6svh); }
@@ -2107,6 +2154,7 @@ html:lang(en) .motto { font-style: italic; }
     height: auto !important;
     overflow: visible !important;
   }
+  .yir-rise { animation: none !important; transform: none !important; }
   .yir-sticky { position: static !important; }
   .yir-swap-line { visibility: hidden !important; }
   .yir-swap-fill,
@@ -2147,6 +2195,7 @@ html:lang(en) .motto { font-style: italic; }
     height: auto !important;
     overflow: visible !important;
   }
+  .yir-rise { animation: none !important; transform: none !important; }
   .yir-sticky { position: static !important; }
   .yir-swap-line { visibility: hidden !important; }
   .yir-swap-fill,

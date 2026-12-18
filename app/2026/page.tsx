@@ -196,8 +196,9 @@ export default function Year2026Page() {
         </div>
       </section>
 
-      <section className="yir-spread yir-scene yir-october" style={{ ["--pin" as string]: "180svh" }}>
-        <div className="yir-stage">
+      <section className="yir-spread yir-scene yir-october">
+        <div className="yir-rise">
+          <div className="yir-stage">
           <p className="yir-bgnum" aria-hidden="true">
             10
           </p>
@@ -216,6 +217,7 @@ export default function Year2026Page() {
               <MotionLine i={busiestPosts.length}>{r.readingLine(year.readingMinutes)}</MotionLine>
             </p>
           </div>
+        </div>
         </div>
       </section>
 
