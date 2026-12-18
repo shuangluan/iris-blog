@@ -104,7 +104,7 @@ export default function Year2026Page() {
 
   return (
     <div className="yir">
-      <section className="yir-spread yir-scene yir-cover" style={{ ["--pin" as string]: "60svh" }}>
+      <section className="yir-spread yir-scene yir-cover" style={{ ["--pin" as string]: "100svh" }}>
         <div className="yir-stage">
           <h1 className="yir-year yir-swap">
             <YearChars className="yir-swap-fill" />
@@ -162,7 +162,7 @@ export default function Year2026Page() {
         </div>
       </section>
 
-      <section className="yir-spread yir-scene yir-october" style={{ ["--pin" as string]: "100svh" }}>
+      <section className="yir-spread yir-scene yir-october" style={{ ["--pin" as string]: "180svh" }}>
         <div className="yir-stage">
           <p className="yir-bgnum" aria-hidden="true">
             10
@@ -176,7 +176,7 @@ export default function Year2026Page() {
             </p>
             <h2 className="yir-caption">{r.busiest}</h2>
           </div>
-          <div className="yir-list yir-fore">
+          <div className="yir-list">
             <YearPostList posts={busiestPosts} lang={lang} category={category} />
             <p className="yir-reading">
               <MotionLine i={busiestPosts.length}>{r.readingLine(year.readingMinutes)}</MotionLine>
@@ -222,7 +222,7 @@ export default function Year2026Page() {
         </ul>
       </section>
 
-      <section className="yir-spread yir-scene yir-github" style={{ ["--pin" as string]: "80svh" }}>
+      <section className="yir-spread yir-scene yir-github" style={{ ["--pin" as string]: "140svh" }}>
         <div className="yir-stage">
           <div className="yir-figure">
             <p className="yir-num yir-swap">

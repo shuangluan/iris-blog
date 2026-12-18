@@ -1451,8 +1451,9 @@ html:lang(en) .motto { font-style: italic; }
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
-  overflow-x: clip;
 }
+
+.site-main:has(.yir) { overflow-x: clip; }
 
 .yir-spread {
   position: relative;
@@ -1612,6 +1613,34 @@ html:lang(en) .motto { font-style: italic; }
 
 .yir-october .yir-figure,
 .yir-october .yir-list { position: relative; z-index: 1; }
+
+/* Ink sheet. Tokens swap in dark mode, so this screen becomes the light
+   block on a dark page — a clearer break than a slightly lighter ink. */
+.yir-october {
+  z-index: 2;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 100vw var(--ink);
+}
+.yir-october .yir-stage { background: var(--ink); color: var(--paper); }
+.yir-october .yir-month,
+.yir-october .yir-caption,
+.yir-october .yir-post-title,
+.yir-october .yir-reading,
+.yir-october a { color: var(--paper); }
+.yir-october .yir-post-meta,
+.yir-october .yir-reading {
+  color: color-mix(in srgb, var(--paper) 74%, transparent);
+}
+.yir-october .yir-swap-line {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--paper);
+}
+.yir-october .yir-bgnum { color: color-mix(in srgb, var(--paper) 8%, var(--ink)); }
+.yir-october .yir-join { background: color-mix(in srgb, var(--paper) 42%, transparent); }
+.yir-october::before { background: transparent; }
+.yir-october a:focus-visible { outline-color: var(--paper); }
+.yir-october ~ .yir-spread { z-index: 3; }
 
 .yir-join {
   display: block;
@@ -1818,16 +1847,13 @@ html:lang(en) .motto { font-style: italic; }
 }
 
 @supports ((animation-timeline: view()) and (animation-timeline: scroll())) {
+  .yir-line { view-timeline: --row block; }
+
   @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
-    .yir-line {
-      overflow: clip;
-      clip-path: inset(0);
-      contain: paint;
-    }
     .yir-line > * {
       animation: yir-nudge linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+      animation-timeline: --row;
+      animation-range: 0% 25%;
     }
   }
 
@@ -1835,7 +1861,7 @@ html:lang(en) .motto { font-style: italic; }
     .yir-spread::before {
       animation: yir-draw linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation-range: 0% 20%;
     }
 
     .yir-scene {
@@ -1858,31 +1884,31 @@ html:lang(en) .motto { font-style: italic; }
     .yir-cover .yir-ch-a {
       animation: yir-ch-near linear both;
       animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
+      animation-range: contain 0% contain 55%;
     }
 
     .yir-cover .yir-ch-b {
       animation: yir-ch-far linear both;
       animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
+      animation-range: contain 0% contain 55%;
     }
 
     .yir-cover .yir-swap-fill {
       animation: yir-wipe linear both;
       animation-timeline: --scene;
-      animation-range: contain 60% contain 100%;
+      animation-range: contain 20% contain 55%;
     }
 
     .yir-october .yir-swap-fill {
       animation: yir-wipe linear both;
       animation-timeline: --scene;
-      animation-range: contain 20% contain 80%;
+      animation-range: contain 15% contain 55%;
     }
 
     .yir-github .yir-swap-fill {
       animation: yir-wipe linear both;
       animation-timeline: --scene;
-      animation-range: contain 30% contain 90%;
+      animation-range: contain 20% contain 55%;
     }
 
     .yir-swap-line { visibility: visible; }
@@ -1896,74 +1922,62 @@ html:lang(en) .motto { font-style: italic; }
     .yir-ghost {
       animation: yir-ghost linear both;
       animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+      animation-range: 0% 25%;
     }
 
     .yir-bgnum {
       animation: yir-bgshift linear both;
       animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
+      animation-range: contain 0% contain 55%;
     }
 
     .yir-reveal {
       animation: yir-uncover linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 35%;
+      animation-range: 0% 25%;
     }
 
     .yir-month-group .yir-line > * {
       animation: yir-line-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 6%) cover calc(30% + var(--i, 0) * 6%);
+      animation-timeline: --row;
+      animation-range: 0% 4%;
     }
 
-    .yir-line {
-      overflow: clip;
-      clip-path: inset(0);
-      contain: paint;
-    }
-
-    .yir-fore {
-      animation: yir-pass linear both;
-      animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
-    }
-
-    .yir-fore .yir-line > * {
+    .yir-october .yir-line > * {
       animation: yir-line-in linear both;
       animation-timeline: --scene;
-      animation-range: contain calc(var(--i, 0) * 4%) contain calc(22% + var(--i, 0) * 4%);
+      animation-range: contain 0% contain 20%;
     }
 
     .yir-bar {
       animation: yir-bar-in linear both;
       animation-timeline: view();
-      animation-range: entry calc(10% + var(--i, 0) * 8%) cover calc(40% + var(--i, 0) * 8%);
+      animation-range: 0% 30%;
     }
 
     .yir-bar-count {
       animation: yir-in linear both;
       animation-timeline: view();
-      animation-range: entry calc(34% + var(--i, 0) * 8%) cover calc(48% + var(--i, 0) * 8%);
+      animation-range: 12% 30%;
     }
 
     .yir-project .yir-line > * {
       animation: yir-line-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 10%);
+      animation-timeline: --row;
+      animation-range: 0% 4%;
     }
 
     .yir-github .yir-line > * {
       animation: yir-line-in linear both;
       animation-timeline: --scene;
-      animation-range: contain calc(var(--i, 0) * 5%) contain calc(16% + var(--i, 0) * 5%);
+      animation-range: contain 0% contain 18%;
     }
 
     .yir-github .yir-grid {
       overflow: visible;
       animation: yir-unveil linear both;
       animation-timeline: --scene;
-      animation-range: contain 10% contain 70%;
+      animation-range: contain 8% contain 50%;
     }
 
     .yir-github .yir-busiest {
@@ -1971,13 +1985,13 @@ html:lang(en) .motto { font-style: italic; }
       transform-origin: center;
       animation: yir-pop linear both;
       animation-timeline: --scene;
-      animation-range: contain 72% contain 85%;
+      animation-range: contain 40% contain 55%;
     }
 
     .yir-back {
       animation: yir-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: 0% 25%;
     }
   }
 }
@@ -1998,8 +2012,7 @@ html:lang(en) .motto { font-style: italic; }
 @keyframes yir-ghost { from { transform: translateX(-8vw); } to { transform: translateX(8vw); } }
 @keyframes yir-bgshift { from { transform: translateX(10vw); } to { transform: translateX(-10vw); } }
 @keyframes yir-uncover { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-@keyframes yir-line-in { from { transform: translateY(105%); } to { transform: translateY(0); } }
-@keyframes yir-pass { from { transform: translateY(12svh); } to { transform: translateY(-12svh); } }
+@keyframes yir-line-in { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes yir-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes yir-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes yir-unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
