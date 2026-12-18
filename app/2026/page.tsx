@@ -10,17 +10,51 @@ import { PROJECTS } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
 import { dayLabel, dayRange, getYearReview, monthName } from "@/lib/year2026";
 
-/** Iris: replace this one line. */
 const YEAR_KEYWORD = {
-  en: "[Keyword - Iris to provide]",
-  zh: "[年度关键词 · 待 Iris 提供]"
+  en: "Exploration",
+  zh: "探索"
 } as const;
 
-/** Iris: replace this one line. */
-const YEAR_RETRO = {
-  en: "[Retrospective - Iris to provide]",
-  zh: "[年度回顾 · 待 Iris 提供]"
+const YEAR_LEAD = {
+  en: "In 2026, I left ByteDance and started exploring freely.",
+  zh: "2026 年，我离开字节跳动，开始自由探索。"
 } as const;
+
+const YEAR_RETRO = {
+  en: "2026 was my first year after leaving ByteDance, a year of free exploration. From the visa process and months at home with family to experience graph, Verbatim and ZEAI, I built and tested ideas through experiment after experiment, and completed nine peer reviews. Life got a little harder this year; my inner world was unusually full.",
+  zh: "2026 年是我离开字节跳动、开始自由探索的第一年。从签证、回家陪伴家人，到 experience graph、Verbatim 和 ZEAI，我在一次次实验里做出想法、验证想法；也完成了 9 次同行评审。这一年生活质量有所下降，精神世界却异常充实。"
+} as const;
+
+const YEAR_TIMELINE = [
+  {
+    when: { en: "Jan–Mar", zh: "1–3 月" },
+    text: {
+      en: "I was sorting out my work visa. Once the new visa came through, I started testing the early idea of an experience graph.",
+      zh: "我在办工作签证，拿到签证后开始验证 experience graph 的初步想法。"
+    }
+  },
+  {
+    when: { en: "Apr–early Jul", zh: "4 月–7 月初" },
+    text: {
+      en: "I went back home and spent three relaxed months with my child and my parents.",
+      zh: "我回老家，和孩子、父母度过了放松的三个月。"
+    }
+  },
+  {
+    when: { en: "From early Jul", zh: "7 月初起" },
+    text: {
+      en: "Back in the US, I moved to a lower-cost state and got back to work, going from experience graph to Verbatim and then ZEAI.",
+      zh: "回到美国，把家搬到生活成本更低的州，重新投入工作，从 experience graph 延伸到 Verbatim，再到 ZEAI。"
+    }
+  },
+  {
+    when: { en: "All year", zh: "全年" },
+    text: {
+      en: "I learned more this year than I did working at ByteDance: working closely with AI tools, building an idea as soon as I had it and testing it, not for profit. I explored both consumer and business products, and came to understand how builders around the world think and which channels can promote my projects. I also realized marketing and brand building are hard: I used Verbatim as a GEO project to test organic growth, and in zeai-triage I started trying communities and submissions. Beyond products, I began academic work, completed nine peer reviews, and am preparing to submit a paper in the field.",
+      zh: "这一年我学到的比在字节上班时更多：和 AI 工具深度协作，有想法就做出来验证，不以盈利为目的。我试过面向个人的产品，也试过面向企业的产品，更了解各地 builder 的思路，也知道了有哪些渠道能推广自己的项目。我也意识到营销和品牌推广很难：用 Verbatim 验证自然流量推广，在 zeai-triage 里开始尝试社区和投稿。产品之外，我开始做学术研究，完成了 9 次同行评审，正在准备投稿一篇论文。"
+    }
+  }
+] as const;
 
 const GITHUB_SNAPSHOT_LABEL = "Public GitHub activity, snapshot 2026-12-16";
 
@@ -110,7 +144,7 @@ export default function Year2026Page() {
             <YearChars className="yir-swap-fill" />
             <YearChars className="yir-swap-line" hidden />
           </h1>
-          <YearSlot text={pick(lang, YEAR_KEYWORD)} />
+          <YearSlot text={pick(lang, YEAR_KEYWORD)} className="yir-keyword" />
           <div className="yir-rule" aria-hidden="true" />
         </div>
       </section>
@@ -249,11 +283,31 @@ export default function Year2026Page() {
         </div>
       </section>
 
-      <section className="yir-spread">
-        <div className="yir-figure">
-          <YearSlot text={pick(lang, YEAR_RETRO)} />
-        </div>
-        <div className="yir-list">
+      <section className="yir-spread yir-timeline">
+        <p className="yir-tl-lead">
+          <span className="yir-line">
+            <span className="yir-row">{pick(lang, YEAR_LEAD)}</span>
+          </span>
+        </p>
+        {YEAR_TIMELINE.map((item) => (
+          <div key={item.when.en} className="yir-tl">
+            <span className="yir-line">
+              <span className="yir-row yir-tl-row">
+                <p className="yir-tl-when">{pick(lang, item.when)}</p>
+                <p className="yir-tl-text">{pick(lang, item.text)}</p>
+              </span>
+            </span>
+          </div>
+        ))}
+      </section>
+
+      <section className="yir-spread yir-close">
+        <div className="yir-close-copy">
+          <span className="yir-line">
+            <span className="yir-row">
+              <YearSlot text={pick(lang, YEAR_RETRO)} className="yir-retro" />
+            </span>
+          </span>
           <p className="yir-back">
             <Link href="/writing">{r.back}</Link>
           </p>

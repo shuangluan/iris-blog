@@ -1540,16 +1540,52 @@ html:lang(en) .motto { font-style: italic; }
   color: var(--muted);
 }
 
-.yir-slot {
+.yir-slot,
+.yir-keyword,
+.yir-retro,
+.yir-tl-lead,
+.yir-tl-text {
   margin: 0;
-  max-width: 36rem;
   font-family: var(--font-serif);
   font-style: normal;
-  font-weight: 400;
-  font-size: var(--step-2);
-  line-height: 1.45;
-  color: var(--muted);
+  letter-spacing: 0;
 }
+
+.yir-keyword {
+  max-width: 14rem;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.yir-retro,
+.yir-tl-text,
+.yir-tl-lead {
+  max-width: 40rem;
+  font-weight: 400;
+  font-size: var(--step-1);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.yir-tl-lead { margin-bottom: var(--space-2); }
+
+.yir-tl-when {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: normal;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.yir-tl-text { margin-top: 0.75rem; }
+
+.yir-close-copy { max-width: 42rem; }
+.yir-close .yir-back { margin-top: var(--space-5); }
 
 .yir-rule {
   height: 3px;
@@ -1843,7 +1879,26 @@ html:lang(en) .motto { font-style: italic; }
     margin-top: 1.35rem;
   }
 
-  .yir-cover .yir-slot { margin: 0 0 0.4rem; }
+  .yir-cover .yir-keyword { margin: 0 0 0.4rem; }
+
+  .yir-spread.yir-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .yir-tl-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+    padding-top: 0;
+  }
+
+  .yir-tl-text { margin-top: 0.2rem; }
+
+  .yir-close-copy { grid-column: 1 / -1; }
 }
 
 @supports ((animation-timeline: view()) and (animation-timeline: scroll())) {
@@ -1937,7 +1992,9 @@ html:lang(en) .motto { font-style: italic; }
       animation-range: 0% 25%;
     }
 
-    .yir-month-group .yir-line > * {
+    .yir-month-group .yir-line > *,
+    .yir-timeline .yir-line > *,
+    .yir-close .yir-line > * {
       animation: yir-line-in linear both;
       animation-timeline: --row;
       animation-range: 0% 4%;
