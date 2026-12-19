@@ -46,13 +46,6 @@ const YEAR_TIMELINE = [
       en: "Back in the US, I moved to a lower-cost state and got back to work, going from experience graph to Verbatim and then ZEAI.",
       zh: "回到美国，把家搬到生活成本更低的州，重新投入工作，从 experience graph 延伸到 Verbatim，再到 ZEAI。"
     }
-  },
-  {
-    when: { en: "All year", zh: "全年" },
-    text: {
-      en: "I learned more this year than I did working at ByteDance: working closely with AI tools, building an idea as soon as I had it and testing it, not for profit. I explored both consumer and business products, and came to understand how builders around the world think and which channels can promote my projects. I also realized marketing and brand building are hard: I used Verbatim as a GEO project to test organic growth, and in zeai-triage I started trying communities and submissions. Beyond products, I began academic work, completed nine peer reviews, and am preparing to submit a paper in the field.",
-      zh: "这一年我学到的比在字节上班时更多：和 AI 工具深度协作，有想法就做出来验证，不以盈利为目的。我试过面向个人的产品，也试过面向企业的产品，更了解各地 builder 的思路，也知道了有哪些渠道能推广自己的项目。我也意识到营销和品牌推广很难：用 Verbatim 验证自然流量推广，在 zeai-triage 里开始尝试社区和投稿。产品之外，我开始做学术研究，完成了 9 次同行评审，正在准备投稿一篇论文。"
-    }
   }
 ] as const;
 
