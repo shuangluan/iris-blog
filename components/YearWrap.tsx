@@ -64,24 +64,39 @@ export function YearWrap({ lang }: { lang: Lang }) {
           style={{
             ["--pw" as string]: `${WRAP_PACK.pw}px`,
             ["--ph" as string]: `${WRAP_PACK.ph}px`,
+            ["--mw" as string]: `${WRAP_PACK.mw}px`,
+            ["--mh" as string]: `${WRAP_PACK.mh}px`,
             ["--w" as string]: `${WRAP_PACK.w}px`,
             ["--h" as string]: `${WRAP_PACK.h}px`
           }}
         >
           {WRAP_BUBBLES.map((bubble, index) => (
             <li
-              key={bubble.zh}
+              key={bubble.lines[0].zh}
               className={index === 0 ? "yir-bubble yir-bubble-lead" : "yir-bubble"}
               style={{
                 ["--d" as string]: `${bubble.d}px`,
                 ["--x" as string]: `${bubble.x}px`,
                 ["--y" as string]: `${bubble.y}px`,
+                ["--md" as string]: `${bubble.md}px`,
+                ["--mx" as string]: `${bubble.mx}px`,
+                ["--my" as string]: `${bubble.my}px`,
                 ["--pd" as string]: `${bubble.pd}px`,
                 ["--px" as string]: `${bubble.px}px`,
                 ["--py" as string]: `${bubble.py}px`
               }}
             >
-              <span>{say(lang, bubble)}</span>
+              <span>
+                {bubble.lines.map((line, lineIndex) => {
+                  const text = say(lang, line);
+                  if (!text) return null;
+                  return (
+                    <span key={lineIndex} className="yir-chunk">
+                      {text}
+                    </span>
+                  );
+                })}
+              </span>
             </li>
           ))}
         </ul>

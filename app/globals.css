@@ -1739,15 +1739,22 @@ html:lang(en) .motto { font-style: italic; }
   text-align: center;
 }
 
-.yir-bubble span {
-  display: block;
-  width: 70%;
+.yir-bubble > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  max-width: 80%;
 }
 
-.yir-bubble:nth-child(6) span { width: 74%; }
-.yir-bubble:nth-child(7) span { width: 62%; }
+.yir-chunk {
+  display: block;
+  width: auto;
+  max-width: none;
+  white-space: nowrap;
+}
 
-.yir-bubble:nth-child(1) { font-size: 16px; }
+.yir-bubble:nth-child(1) { font-size: 19px; }
 .yir-bubble:nth-child(2) { font-size: 13px; }
 .yir-bubble:nth-child(3) { font-size: 13px; }
 .yir-bubble:nth-child(4) { font-size: 13px; }
@@ -1945,6 +1952,29 @@ html:lang(en) .motto { font-style: italic; }
 .yir-lv4 { fill: var(--ink); }
 .yir-busiest { fill: var(--verm); }
 
+@media (min-width: 1000px) {
+  .yir-pack {
+    width: var(--mw);
+    height: var(--mh);
+  }
+
+  .yir-bubble {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--md);
+    height: var(--md);
+    font-size: 14px;
+  }
+
+  .yir-bubble:nth-child(1) { font-size: 24px; }
+  .yir-bubble:nth-child(2) { font-size: 16px; }
+  .yir-bubble:nth-child(3) { font-size: 16px; }
+  .yir-bubble:nth-child(4) { font-size: 15px; }
+  .yir-bubble:nth-child(5) { font-size: 14px; }
+  .yir-bubble:nth-child(6) { font-size: 13px; }
+  .yir-bubble:nth-child(7) { font-size: 13px; }
+}
+
 @media (min-width: 1100px) {
   .yir-pack {
     width: var(--w);
@@ -1958,10 +1988,6 @@ html:lang(en) .motto { font-style: italic; }
     height: var(--d);
     font-size: 15px;
   }
-
-  .yir-bubble span { width: 76%; }
-  .yir-bubble:nth-child(6) span,
-  .yir-bubble:nth-child(7) span { width: 64%; }
 
   .yir-bubble:nth-child(1) { font-size: 28px; }
   .yir-bubble:nth-child(2) { font-size: 18px; }

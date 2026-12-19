@@ -17,88 +17,140 @@ export const WRAP_NUMBERS_TITLE = {
   en: "Key numbers"
 } as const;
 
-/** Largest first. d/x/y are the desktop cluster; pd/px/py are the phone stagger. */
-export const WRAP_PACK = { w: 1006, h: 476, pw: 352, ph: 840 } as const;
+/** Largest first. d/x/y desktop, md/mx/my from 1000px, pd/px/py below that. */
+export const WRAP_PACK = {
+  w: 1006,
+  h: 476,
+  mw: 895,
+  mh: 510,
+  pw: 347,
+  ph: 672
+} as const;
 
+/** Each line is an unbreakable piece. Joined, the characters match Iris's text. */
 export const WRAP_BUBBLES: {
-  zh: string;
-  en: string;
+  lines: { zh: string; en: string }[];
   d: number;
   x: number;
   y: number;
+  md: number;
+  mx: number;
+  my: number;
   pd: number;
   px: number;
   py: number;
 }[] = [
   {
-    zh: "13年产品经验",
-    en: "13 years of product experience",
+    lines: [
+      { zh: "13年产品经验", en: "13 years of " },
+      { zh: "", en: "product " },
+      { zh: "", en: "experience" }
+    ],
     d: 372,
     x: 316,
     y: 104,
-    pd: 232,
-    px: 0,
-    py: 312
+    md: 352,
+    mx: 245,
+    my: 0,
+    pd: 236,
+    px: 1,
+    py: 0
   },
   {
-    zh: "Platform PM Skill 30k+ views",
-    en: "Platform PM Skill 30k+ views",
+    lines: [
+      { zh: "Platform PM Skill ", en: "Platform PM Skill " },
+      { zh: "30k+ views", en: "30k+ views" }
+    ],
     d: 312,
     x: 692,
     y: 158,
-    pd: 200,
-    px: 151,
-    py: 502
+    md: 292,
+    mx: 603,
+    my: 53,
+    pd: 196,
+    px: 150,
+    py: 198
   },
   {
-    zh: "Verbatim 11个GEO实验",
-    en: "Verbatim 11 GEO experiments",
+    lines: [
+      { zh: "Verbatim ", en: "Verbatim " },
+      { zh: "11个GEO实验", en: "11 GEO " },
+      { zh: "", en: "experiments" }
+    ],
     d: 260,
     x: 56,
     y: 216,
-    pd: 176,
-    px: 6,
-    py: 134
+    md: 244,
+    mx: 0,
+    my: 107,
+    pd: 168,
+    px: 0,
+    py: 299
   },
   {
-    zh: "9次IEEE同行评审",
-    en: "9 IEEE peer reviews",
+    lines: [
+      { zh: "9次IEEE", en: "9 IEEE " },
+      { zh: "同行评审", en: "peer reviews" }
+    ],
     d: 220,
     x: 144,
     y: 0,
-    pd: 156,
-    px: 176,
-    py: 208
+    md: 208,
+    mx: 494,
+    my: 302,
+    pd: 148,
+    px: 150,
+    py: 396
   },
   {
-    zh: "1次交付过的付费专家咨询",
-    en: "1 paid expert consultation delivered",
+    lines: [
+      { zh: "1次交付过的", en: "1 paid expert " },
+      { zh: "付费专家咨询", en: "consultation " },
+      { zh: "", en: "delivered" }
+    ],
     d: 188,
     x: 619,
     y: 4,
-    pd: 144,
-    px: 4,
-    py: 544
+    md: 180,
+    mx: 204,
+    my: 326,
+    pd: 132,
+    px: 2,
+    py: 470
   },
   {
-    zh: "zeai-triage 1个开源工具发布",
-    en: "zeai-triage, 1 open-source tool released",
+    lines: [
+      { zh: "zeai-triage ", en: "zeai-triage, " },
+      { zh: "1个开源", en: "1 open-source " },
+      { zh: "工具发布", en: "tool released" }
+    ],
     d: 164,
     x: 842,
     y: 1,
-    pd: 136,
-    px: 213,
-    py: 703
+    md: 156,
+    mx: 734,
+    my: 342,
+    pd: 120,
+    px: 224,
+    py: 534
   },
   {
-    zh: "上架1个toC产品零推广零下载",
-    en: "1 consumer product launched, zero promotion, zero downloads",
+    lines: [
+      { zh: "上架1个", en: "1 consumer " },
+      { zh: "toC产品", en: "product " },
+      { zh: "零推广", en: "launched, " },
+      { zh: "零下载", en: "zero promotion, " },
+      { zh: "", en: "zero downloads" }
+    ],
     d: 148,
     x: 0,
     y: 94,
-    pd: 132,
-    px: 1,
-    py: 0
+    md: 140,
+    mx: 52,
+    my: 357,
+    pd: 112,
+    px: 110,
+    py: 559
   }
 ];
 
