@@ -12,7 +12,6 @@ import {
   WRAP_PATTERNS_TITLE,
   WRAP_QUARTERS,
   WRAP_SKILLS,
-  WRAP_SKILLS_LABEL,
   WRAP_SKILLS_TITLE,
   WRAP_SUMMARY,
   WRAP_TIMELINE_TITLE,
@@ -60,14 +59,16 @@ export function YearWrap({ lang }: { lang: Lang }) {
         <h2 className="yir-label">{say(lang, WRAP_NUMBERS_TITLE)}</h2>
         <div className="yir-wrap-list">
           {WRAP_NUMBERS.map((row) => (
-            <Line key={row.zh} rule>
-              {row.num ? (
+            <Line key={row.detail.zh} rule>
+              {row.figure ? (
                 <div className="yir-stat-row">
-                  <p className="yir-stat">{row.num}</p>
-                  <p className="yir-wrap-copy">{lang === "zh" ? row.zh : row.en}</p>
+                  <p className={row.compact ? "yir-stat yir-stat-compact" : "yir-stat"}>
+                    {say(lang, row.figure)}
+                  </p>
+                  <p className="yir-wrap-copy">{say(lang, row.detail)}</p>
                 </div>
               ) : (
-                <p className="yir-stat-note">{lang === "zh" ? row.zh : row.en}</p>
+                <p className="yir-stat-note">{say(lang, row.detail)}</p>
               )}
             </Line>
           ))}
@@ -97,10 +98,10 @@ export function YearWrap({ lang }: { lang: Lang }) {
         <div className="yir-wrap-list">
           {done.map((item, index) => (
             <Line key={item} rule>
-              <p className="yir-wrap-copy">
+              <div className="yir-idx-row">
                 <span className="yir-idx">{index + 1}</span>
-                {item}
-              </p>
+                <p className="yir-wrap-copy">{item}</p>
+              </div>
             </Line>
           ))}
         </div>
@@ -132,16 +133,10 @@ export function YearWrap({ lang }: { lang: Lang }) {
         <h2 className="yir-label">{say(lang, WRAP_SKILLS_TITLE)}</h2>
         <div className="yir-compare">
           <Line>
-            <div>
-              <p className="yir-label">{say(lang, WRAP_SKILLS_LABEL.start)}</p>
-              <p className="yir-wrap-copy">{say(lang, WRAP_SKILLS.start)}</p>
-            </div>
+            <p className="yir-wrap-copy">{say(lang, WRAP_SKILLS.start)}</p>
           </Line>
           <Line>
-            <div>
-              <p className="yir-label">{say(lang, WRAP_SKILLS_LABEL.end)}</p>
-              <p className="yir-wrap-copy">{say(lang, WRAP_SKILLS.end)}</p>
-            </div>
+            <p className="yir-wrap-copy">{say(lang, WRAP_SKILLS.end)}</p>
           </Line>
         </div>
         <Line>
@@ -156,11 +151,13 @@ export function YearWrap({ lang }: { lang: Lang }) {
             const parts = noteParts(lang, item);
             return (
               <Line key={item} rule>
-                <p className="yir-wrap-copy">
+                <div className="yir-idx-row">
                   <span className="yir-idx">{index + 1}</span>
-                  {parts.body}
-                  {parts.check ? <span className="yir-criterion">{parts.check}</span> : null}
-                </p>
+                  <p className="yir-wrap-copy">
+                    {parts.body}
+                    {parts.check ? <span className="yir-criterion">{parts.check}</span> : null}
+                  </p>
+                </div>
               </Line>
             );
           })}

@@ -17,46 +17,63 @@ export const WRAP_NUMBERS_TITLE = {
   en: "Key numbers"
 } as const;
 
-export const WRAP_NUMBERS: { num: string | null; zh: string; en: string }[] = [
+/** Figure is the number plus its measure word. Detail starts after the colon. */
+export const WRAP_NUMBERS: {
+  figure: { zh: string; en: string } | null;
+  detail: { zh: string; en: string };
+  compact?: boolean;
+}[] = [
   {
-    num: "13",
-    zh: " 年：产品经验。2026 年是离开字节之后的第一个完整年",
-    en: " years: product experience. 2026 was my first full year after leaving ByteDance"
+    figure: { zh: "13 年", en: "13 years" },
+    detail: {
+      zh: "产品经验。2026 年是离开字节之后的第一个完整年",
+      en: "product experience. 2026 was my first full year after leaving ByteDance"
+    }
   },
   {
-    num: "0",
-    zh: " 下载：职场情绪打卡 App，上线时也是 0 推广",
-    en: " downloads: the workplace mood check-in app, launched with zero promotion"
+    figure: { zh: "0 下载", en: "0 downloads" },
+    detail: {
+      zh: "职场情绪打卡 App，上线时也是 0 推广",
+      en: "the workplace mood check-in app, launched with zero promotion"
+    }
   },
   {
-    num: "0",
-    zh: " 真实用户：Verbatim 到现在的用户数",
-    en: " real users: Verbatim's user count to date"
+    figure: { zh: "0 真实用户", en: "0 real users" },
+    detail: { zh: "Verbatim 到现在的用户数", en: "Verbatim's user count to date" },
+    compact: true
   },
   {
-    num: "8 / 12 / 8",
-    zh: "：Verbatim 写了 8 个 case，精选了 12 档播客，访谈了 8 个用户",
-    en: ": for Verbatim, 8 cases written, 12 podcast episodes curated, 8 users interviewed"
+    figure: { zh: "8 / 12 / 8", en: "8 / 12 / 8" },
+    detail: {
+      zh: "Verbatim 写了 8 个 case，精选了 12 档播客，访谈了 8 个用户",
+      en: "for Verbatim, 8 cases written, 12 podcast episodes curated, 8 users interviewed"
+    },
+    compact: true
   },
   {
-    num: "2",
-    zh: " 个：已经开源发布的工具，Platform PM Skill 和 zeai-triage",
-    en: ": tools released as open source, Platform PM Skill and zeai-triage"
+    figure: { zh: "2 个", en: "2" },
+    detail: {
+      zh: "已经开源发布的工具，Platform PM Skill 和 zeai-triage",
+      en: "tools released as open source, Platform PM Skill and zeai-triage"
+    }
   },
   {
-    num: "2",
-    zh: " 本：做审稿人的 IEEE 期刊，TAI 和 TETC",
-    en: ": IEEE journals I reviewed for, TAI and TETC"
+    figure: { zh: "2 本", en: "2" },
+    detail: {
+      zh: "做审稿人的 IEEE 期刊，TAI 和 TETC",
+      en: "IEEE journals I reviewed for, TAI and TETC"
+    }
   },
   {
-    num: "1",
-    zh: " 次：交付过的付费专家咨询",
-    en: ": paid expert consultation delivered"
+    figure: { zh: "1 次", en: "1" },
+    detail: { zh: "交付过的付费专家咨询", en: "paid expert consultation delivered" }
   },
   {
-    num: null,
-    zh: "未记录：AI PM 咨询服务的成交单数和收入，小红书涨粉的具体数字",
-    en: "Not recorded: deals closed and revenue from the AI PM consulting service, and the exact follower growth on Xiaohongshu"
+    figure: null,
+    detail: {
+      zh: "未记录：AI PM 咨询服务的成交单数和收入，小红书涨粉的具体数字",
+      en: "Not recorded: deals closed and revenue from the AI PM consulting service, and the exact follower growth on Xiaohongshu"
+    }
   }
 ];
 
