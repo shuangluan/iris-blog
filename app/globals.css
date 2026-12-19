@@ -1704,45 +1704,61 @@ html:lang(en) .motto { font-style: italic; }
   color: var(--ink);
 }
 
-.yir-stat {
+.yir-pack {
+  position: relative;
+  width: var(--pw);
+  height: var(--ph);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.yir-bubble {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pd);
+  height: var(--pd);
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
   font-family: var(--font-serif);
   font-weight: 600;
   font-style: normal;
-  font-size: clamp(1.6rem, 3.2vw, 3.25rem);
-  line-height: 1;
+  font-size: 12px;
+  line-height: 1.2;
   letter-spacing: 0;
-  color: var(--ink);
+  text-align: center;
 }
 
-.yir-stat-compact { font-size: clamp(1.2rem, 2.2vw, 2.15rem); }
-
-.yir-stat-row {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 1.25rem;
-  align-items: baseline;
-  justify-items: start;
+.yir-bubble span {
+  display: block;
+  width: 70%;
 }
 
-.yir-stat-row .yir-wrap-copy {
-  text-align: start;
-  justify-self: stretch;
-  width: 100%;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-}
+.yir-bubble:nth-child(6) span { width: 74%; }
+.yir-bubble:nth-child(7) span { width: 62%; }
 
-.yir-stat-note {
-  margin: 0;
-  max-width: 42rem;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-style: normal;
-  font-size: var(--step--1);
-  line-height: 1.5;
-  color: var(--muted);
+.yir-bubble:nth-child(1) { font-size: 16px; }
+.yir-bubble:nth-child(2) { font-size: 13px; }
+.yir-bubble:nth-child(3) { font-size: 13px; }
+.yir-bubble:nth-child(4) { font-size: 13px; }
+.yir-bubble:nth-child(5) { font-size: 12px; }
+.yir-bubble:nth-child(6) { font-size: 12px; }
+.yir-bubble:nth-child(7) { font-size: 11px; }
+
+.yir-bubble-lead {
+  border-color: var(--verm);
+  background: var(--verm);
+  color: #f4f3f0;
 }
 
 .yir-criterion {
@@ -1929,6 +1945,33 @@ html:lang(en) .motto { font-style: italic; }
 .yir-lv4 { fill: var(--ink); }
 .yir-busiest { fill: var(--verm); }
 
+@media (min-width: 1100px) {
+  .yir-pack {
+    width: var(--w);
+    height: var(--h);
+  }
+
+  .yir-bubble {
+    left: var(--x);
+    top: var(--y);
+    width: var(--d);
+    height: var(--d);
+    font-size: 15px;
+  }
+
+  .yir-bubble span { width: 76%; }
+  .yir-bubble:nth-child(6) span,
+  .yir-bubble:nth-child(7) span { width: 64%; }
+
+  .yir-bubble:nth-child(1) { font-size: 28px; }
+  .yir-bubble:nth-child(2) { font-size: 18px; }
+  .yir-bubble:nth-child(3) { font-size: 17px; }
+  .yir-bubble:nth-child(4) { font-size: 16px; }
+  .yir-bubble:nth-child(5) { font-size: 14px; }
+  .yir-bubble:nth-child(6) { font-size: 13px; }
+  .yir-bubble:nth-child(7) { font-size: 12px; }
+}
+
 .yir a:hover { text-decoration-color: var(--ink); }
 
 .yir a:focus-visible {
@@ -1987,13 +2030,6 @@ html:lang(en) .motto { font-style: italic; }
     align-items: start;
   }
 
-  .yir-stat-row {
-    grid-template-columns: 18rem minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 3vw, 2.5rem);
-    align-items: baseline;
-    justify-items: start;
-  }
-
   .yir-tl-row {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -2016,6 +2052,20 @@ html:lang(en) .motto { font-style: italic; }
       animation-timeline: --row;
       animation-range: 0% 25%;
     }
+
+    .yir-bubble {
+      transform-origin: center;
+      animation: yir-bubble-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+
+    .yir-bubble:nth-child(2) { animation-range: entry 5% entry 33%; }
+    .yir-bubble:nth-child(3) { animation-range: entry 10% entry 38%; }
+    .yir-bubble:nth-child(4) { animation-range: entry 15% entry 43%; }
+    .yir-bubble:nth-child(5) { animation-range: entry 20% entry 48%; }
+    .yir-bubble:nth-child(6) { animation-range: entry 25% entry 53%; }
+    .yir-bubble:nth-child(7) { animation-range: entry 30% entry 58%; }
   }
 
   @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
@@ -2133,6 +2183,20 @@ html:lang(en) .motto { font-style: italic; }
       animation-timeline: view();
       animation-range: 0% 25%;
     }
+
+    .yir-bubble {
+      transform-origin: center;
+      animation: yir-bubble-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+
+    .yir-bubble:nth-child(2) { animation-range: entry 5% entry 33%; }
+    .yir-bubble:nth-child(3) { animation-range: entry 10% entry 38%; }
+    .yir-bubble:nth-child(4) { animation-range: entry 15% entry 43%; }
+    .yir-bubble:nth-child(5) { animation-range: entry 20% entry 48%; }
+    .yir-bubble:nth-child(6) { animation-range: entry 25% entry 53%; }
+    .yir-bubble:nth-child(7) { animation-range: entry 30% entry 58%; }
   }
 }
 
@@ -2164,6 +2228,10 @@ html:lang(en) .motto { font-style: italic; }
 @keyframes yir-rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes yir-bubble-in {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
 }
 @keyframes yir-nudge {
   from { opacity: 0; transform: translateY(12px); }
@@ -2208,6 +2276,7 @@ html:lang(en) .motto { font-style: italic; }
   .yir-late,
   .yir-reveal,
   .yir-rule,
+  .yir-bubble,
   .yir-spread::before {
     animation: none !important;
     clip-path: none !important;
@@ -2248,6 +2317,7 @@ html:lang(en) .motto { font-style: italic; }
   .yir-late,
   .yir-reveal,
   .yir-rule,
+  .yir-bubble,
   .yir-spread::before {
     animation: none !important;
     clip-path: none !important;

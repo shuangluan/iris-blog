@@ -1,13 +1,15 @@
 import type { Lang } from "@/lib/i18n";
 import {
+  WRAP_BUBBLES,
   WRAP_DONE,
   WRAP_DONE_TITLE,
   WRAP_DROPPED,
   WRAP_DROPPED_TITLE,
   WRAP_NOTES,
   WRAP_NOTES_TITLE,
-  WRAP_NUMBERS,
   WRAP_NUMBERS_TITLE,
+  WRAP_PACK,
+  WRAP_RETRO,
   WRAP_PATTERNS,
   WRAP_PATTERNS_TITLE,
   WRAP_QUARTERS,
@@ -57,22 +59,32 @@ export function YearWrap({ lang }: { lang: Lang }) {
 
       <section className="yir-spread yir-wrap">
         <h2 className="yir-label">{say(lang, WRAP_NUMBERS_TITLE)}</h2>
-        <div className="yir-wrap-list">
-          {WRAP_NUMBERS.map((row) => (
-            <Line key={row.detail.zh} rule>
-              {row.figure ? (
-                <div className="yir-stat-row">
-                  <p className={row.compact ? "yir-stat yir-stat-compact" : "yir-stat"}>
-                    {say(lang, row.figure)}
-                  </p>
-                  <p className="yir-wrap-copy">{say(lang, row.detail)}</p>
-                </div>
-              ) : (
-                <p className="yir-stat-note">{say(lang, row.detail)}</p>
-              )}
-            </Line>
+        <ul
+          className="yir-pack"
+          style={{
+            ["--pw" as string]: `${WRAP_PACK.pw}px`,
+            ["--ph" as string]: `${WRAP_PACK.ph}px`,
+            ["--w" as string]: `${WRAP_PACK.w}px`,
+            ["--h" as string]: `${WRAP_PACK.h}px`
+          }}
+        >
+          {WRAP_BUBBLES.map((bubble, index) => (
+            <li
+              key={bubble.zh}
+              className={index === 0 ? "yir-bubble yir-bubble-lead" : "yir-bubble"}
+              style={{
+                ["--d" as string]: `${bubble.d}px`,
+                ["--x" as string]: `${bubble.x}px`,
+                ["--y" as string]: `${bubble.y}px`,
+                ["--pd" as string]: `${bubble.pd}px`,
+                ["--px" as string]: `${bubble.px}px`,
+                ["--py" as string]: `${bubble.py}px`
+              }}
+            >
+              <span>{say(lang, bubble)}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="yir-spread yir-wrap">
@@ -162,6 +174,12 @@ export function YearWrap({ lang }: { lang: Lang }) {
             );
           })}
         </div>
+      </section>
+
+      <section className="yir-spread yir-wrap">
+        <Line>
+          <p className="yir-retro">{say(lang, WRAP_RETRO)}</p>
+        </Line>
       </section>
     </>
   );

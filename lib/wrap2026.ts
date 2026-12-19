@@ -17,63 +17,88 @@ export const WRAP_NUMBERS_TITLE = {
   en: "Key numbers"
 } as const;
 
-/** Figure is the number plus its measure word. Detail starts after the colon. */
-export const WRAP_NUMBERS: {
-  figure: { zh: string; en: string } | null;
-  detail: { zh: string; en: string };
-  compact?: boolean;
+/** Largest first. d/x/y are the desktop cluster; pd/px/py are the phone stagger. */
+export const WRAP_PACK = { w: 1006, h: 476, pw: 352, ph: 840 } as const;
+
+export const WRAP_BUBBLES: {
+  zh: string;
+  en: string;
+  d: number;
+  x: number;
+  y: number;
+  pd: number;
+  px: number;
+  py: number;
 }[] = [
   {
-    figure: { zh: "13 年", en: "13 years" },
-    detail: {
-      zh: "产品经验。2026 年是离开字节之后的第一个完整年",
-      en: "product experience. 2026 was my first full year after leaving ByteDance"
-    }
+    zh: "13年产品经验",
+    en: "13 years of product experience",
+    d: 372,
+    x: 316,
+    y: 104,
+    pd: 232,
+    px: 0,
+    py: 312
   },
   {
-    figure: { zh: "0 下载", en: "0 downloads" },
-    detail: {
-      zh: "职场情绪打卡 App，上线时也是 0 推广",
-      en: "the workplace mood check-in app, launched with zero promotion"
-    }
+    zh: "Platform PM Skill 30k+ views",
+    en: "Platform PM Skill 30k+ views",
+    d: 312,
+    x: 692,
+    y: 158,
+    pd: 200,
+    px: 151,
+    py: 502
   },
   {
-    figure: { zh: "0 真实用户", en: "0 real users" },
-    detail: { zh: "Verbatim 到现在的用户数", en: "Verbatim's user count to date" },
-    compact: true
+    zh: "Verbatim 11个GEO实验",
+    en: "Verbatim 11 GEO experiments",
+    d: 260,
+    x: 56,
+    y: 216,
+    pd: 176,
+    px: 6,
+    py: 134
   },
   {
-    figure: { zh: "8 / 12 / 8", en: "8 / 12 / 8" },
-    detail: {
-      zh: "Verbatim 写了 8 个 case，精选了 12 档播客，访谈了 8 个用户",
-      en: "for Verbatim, 8 cases written, 12 podcast episodes curated, 8 users interviewed"
-    },
-    compact: true
+    zh: "9次IEEE同行评审",
+    en: "9 IEEE peer reviews",
+    d: 220,
+    x: 144,
+    y: 0,
+    pd: 156,
+    px: 176,
+    py: 208
   },
   {
-    figure: { zh: "2 个", en: "2" },
-    detail: {
-      zh: "已经开源发布的工具，Platform PM Skill 和 zeai-triage",
-      en: "tools released as open source, Platform PM Skill and zeai-triage"
-    }
+    zh: "1次交付过的付费专家咨询",
+    en: "1 paid expert consultation delivered",
+    d: 188,
+    x: 619,
+    y: 4,
+    pd: 144,
+    px: 4,
+    py: 544
   },
   {
-    figure: { zh: "2 本", en: "2" },
-    detail: {
-      zh: "做审稿人的 IEEE 期刊，TAI 和 TETC",
-      en: "IEEE journals I reviewed for, TAI and TETC"
-    }
+    zh: "zeai-triage 1个开源工具发布",
+    en: "zeai-triage, 1 open-source tool released",
+    d: 164,
+    x: 842,
+    y: 1,
+    pd: 136,
+    px: 213,
+    py: 703
   },
   {
-    figure: { zh: "1 次", en: "1" },
-    detail: { zh: "交付过的付费专家咨询", en: "paid expert consultation delivered" }
-  },
-  {
-    figure: null,
-    detail: {
-      zh: "未记录：AI PM 咨询服务的成交单数和收入，小红书涨粉的具体数字",
-      en: "Not recorded: deals closed and revenue from the AI PM consulting service, and the exact follower growth on Xiaohongshu"
-    }
+    zh: "上架1个toC产品零推广零下载",
+    en: "1 consumer product launched, zero promotion, zero downloads",
+    d: 148,
+    x: 0,
+    y: 94,
+    pd: 132,
+    px: 1,
+    py: 0
   }
 ];
 
@@ -239,15 +264,20 @@ export const WRAP_NOTES_TITLE = {
 
 export const WRAP_NOTES = {
   zh: [
-    "Q1 结束前给 pm-workbench 跑完第一轮 evals 并公开结果：先建一个评测集，写清指标、跑出基线，发到 GitHub 和小红书。验证标准是有一份公开的 eval 报告",
+    "Q1 结束前给 pm-workbench 跑完第一轮 evals 并公开结果：先建一个评测集，写清指标、跑出基线，发到 GitHub 和 X。验证标准是有一份公开的 eval 报告",
     '同时进行的项目不超过 2 个，并且都要挂在"平台工具 + 内容审核"这条主线上：想开新项目，先停掉一个。验证标准是任何时候都列得出这 2 个项目的名字',
     '每次发布都要带分发计划和停止信号：发布前写好在哪些渠道发、发多少条，以及多少周内达不到多少用户就停。验证标准是 2027 年不再出现"0 推广"的发布'
   ],
   en: [
-    "Before Q1 ends, finish the first round of evals for pm-workbench and publish the results: build an eval set, define the metrics, run a baseline, and post it on GitHub and Xiaohongshu. Done when there is a public eval report",
+    "Before Q1 ends, finish the first round of evals for pm-workbench and publish the results: build an eval set, define the metrics, run a baseline, and post it on GitHub and X. Done when there is a public eval report",
     'No more than 2 projects at a time, both on the "platform tools + content moderation" track: to start a new one, stop one first. Done when I can name those 2 projects at any moment',
     'Every launch comes with a distribution plan and a stop signal: before launch, write down which channels, how many posts, and the user count that, if not reached within a set number of weeks, means stopping. Done when 2027 has no launch with "zero promotion"'
   ]
+} as const;
+
+export const WRAP_RETRO = {
+  zh: "2026 年是我离开字节跳动、开始自由探索的第一年。从签证、回家陪伴家人，到 experience graph、Verbatim 和 ZEAI，我在一次次实验里做出想法、验证想法；也完成了 9 次同行评审。这一年生活质量有所下降，精神世界却异常充实。",
+  en: "2026 was my first year after leaving ByteDance, a year of free exploration. From the visa process and months at home with family to experience graph, Verbatim and ZEAI, I built and tested ideas through experiment after experiment, and completed nine peer reviews. Life got a little harder this year; my inner world was unusually full."
 } as const;
 
 const NOTE_MARK = { zh: "验证标准", en: "Done when" } as const;
