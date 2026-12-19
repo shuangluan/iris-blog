@@ -1552,12 +1552,19 @@ html:lang(en) .motto { font-style: italic; }
 }
 
 .yir-keyword {
-  max-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12em;
+  max-width: none;
+  margin: 0;
   font-weight: 600;
   font-size: clamp(1.75rem, 3vw, 2.75rem);
   line-height: 1.15;
   color: var(--ink);
 }
+
+.yir-keyword span { white-space: nowrap; }
 
 .yir-retro,
 .yir-tl-text,
@@ -1647,60 +1654,79 @@ html:lang(en) .motto { font-style: italic; }
   line-height: 0.8;
 }
 
-.yir-october .yir-figure,
-.yir-october .yir-list { position: relative; z-index: 1; }
+.yir-lede {
+  max-width: 40rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink);
+}
 
-/* Ink sheet. Tokens swap in dark mode, so this screen becomes the light
-   block on a dark page — a clearer break than a slightly lighter ink.
-   The bleed is horizontal only. A spread radius would also paint a full
-   viewport of empty ink above and below the sheet. */
-.yir-october {
-  z-index: 2;
-  background: transparent;
-  color: var(--paper);
+.yir-wrap-copy {
+  margin: 0;
+  max-width: 42rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--step-1);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--ink);
 }
-.yir-october .yir-stage {
-  position: relative;
-  z-index: 1;
-  background: var(--ink);
-  color: var(--paper);
+
+.yir-name {
+  font-weight: 600;
+  font-style: normal;
 }
-/* Full-viewport width, and only as tall as the element itself. */
-.yir-october .yir-stage::after,
-.yir-october ~ .yir-spread::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 100vw;
-  transform: translateX(-50%);
-  pointer-events: none;
+
+.yir-idx {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: 0.35em;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--step--1);
+  letter-spacing: 0;
+  color: var(--muted);
 }
-.yir-october .yir-stage::after { background: var(--ink); }
-.yir-october ~ .yir-spread::after { background: var(--paper); }
-.yir-october .yir-month,
-.yir-october .yir-caption,
-.yir-october .yir-post-title,
-.yir-october .yir-reading,
-.yir-october a { color: var(--paper); }
-.yir-october .yir-post-meta,
-.yir-october .yir-reading {
-  color: color-mix(in srgb, var(--paper) 74%, transparent);
+
+.yir-stat {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: normal;
+  font-size: clamp(1.6rem, 3.2vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
 }
-.yir-october .yir-swap-line {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--paper);
+
+.yir-stat-note {
+  margin: 0;
+  max-width: 42rem;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--muted);
 }
-.yir-october .yir-bgnum { color: color-mix(in srgb, var(--paper) 8%, var(--ink)); }
-.yir-october .yir-join { background: color-mix(in srgb, var(--paper) 42%, transparent); }
-.yir-october::before { background: transparent; }
-.yir-october a:focus-visible { outline-color: var(--paper); }
-.yir-october ~ .yir-spread {
-  z-index: 3;
-  background: var(--paper);
+
+.yir-criterion {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--muted);
 }
+
+.yir-gap { margin-top: var(--space-5); }
 
 .yir-join {
   display: block;
@@ -1918,11 +1944,20 @@ html:lang(en) .motto { font-style: italic; }
 
   .yir-cover .yir-keyword { margin: 0 0 0.4rem; }
 
-  .yir-spread.yir-timeline {
+  .yir-spread.yir-wrap {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: clamp(2.5rem, 5vw, 4rem);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .yir-stat-row,
+  .yir-q,
+  .yir-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
   }
 
   .yir-tl-row {
@@ -1991,12 +2026,6 @@ html:lang(en) .motto { font-style: italic; }
       animation-range: contain 20% contain 55%;
     }
 
-    .yir-october .yir-swap-fill {
-      animation: yir-wipe linear both;
-      animation-timeline: --scene;
-      animation-range: contain 15% contain 55%;
-    }
-
     .yir-github .yir-swap-fill {
       animation: yir-wipe linear both;
       animation-timeline: --scene;
@@ -2030,35 +2059,11 @@ html:lang(en) .motto { font-style: italic; }
     }
 
     .yir-month-group .yir-line > *,
-    .yir-timeline .yir-line > *,
+    .yir-wrap .yir-line > *,
     .yir-close .yir-line > * {
       animation: yir-line-in linear both;
       animation-timeline: --row;
       animation-range: 0% 4%;
-    }
-
-    /* October is as tall as its copy, so the list is never clipped. The
-       sheet and the copy rise together and cover the viewport in about 60svh. */
-    .yir-october.yir-scene {
-      height: auto;
-      background: transparent;
-    }
-
-    .yir-october .yir-stage {
-      position: relative;
-      top: auto;
-      z-index: 1;
-      height: auto;
-      min-height: 0;
-      overflow: visible;
-      align-content: start;
-      background: var(--ink);
-    }
-
-    .yir-october .yir-rise {
-      animation: yir-sheet linear;
-      animation-timeline: --scene;
-      animation-range: cover 0% contain 0%;
     }
 
     .yir-bar {
@@ -2097,11 +2102,6 @@ html:lang(en) .motto { font-style: italic; }
   }
 }
 
-@keyframes yir-sheet {
-  0% { transform: translateY(0); }
-  60% { transform: translateY(-40svh); }
-  100% { transform: translateY(0); }
-}
 @keyframes yir-ch-near {
   from { transform: translateY(0); }
   to { transform: translateY(-6svh); }
@@ -2156,7 +2156,6 @@ html:lang(en) .motto { font-style: italic; }
     height: auto !important;
     overflow: visible !important;
   }
-  .yir-rise { animation: none !important; transform: none !important; }
   .yir-sticky { position: static !important; }
   .yir-swap-line { visibility: hidden !important; }
   .yir-swap-fill,
@@ -2197,7 +2196,6 @@ html:lang(en) .motto { font-style: italic; }
     height: auto !important;
     overflow: visible !important;
   }
-  .yir-rise { animation: none !important; transform: none !important; }
   .yir-sticky { position: static !important; }
   .yir-swap-line { visibility: hidden !important; }
   .yir-swap-fill,

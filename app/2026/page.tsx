@@ -2,60 +2,18 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ContribGrid } from "@/components/ContribGrid";
 import { YearPostList } from "@/components/YearPostList";
-import { YearSlot } from "@/components/YearSlot";
+import { YearWrap } from "@/components/YearWrap";
 import github from "@/data/github-2026.json";
-import { t, monthYear, type Lang } from "@/lib/i18n";
+import { t, monthYear } from "@/lib/i18n";
 import { getLang } from "@/lib/lang-server";
 import { PROJECTS } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
-import { dayLabel, dayRange, getYearReview, monthName } from "@/lib/year2026";
-
-const YEAR_KEYWORD = {
-  en: "Exploration",
-  zh: "探索"
-} as const;
-
-const YEAR_LEAD = {
-  en: "In 2026, I left ByteDance and started exploring freely.",
-  zh: "2026 年，我离开字节跳动，开始自由探索。"
-} as const;
-
-const YEAR_RETRO = {
-  en: "2026 was my first year after leaving ByteDance, a year of free exploration. From the visa process and months at home with family to experience graph, Verbatim and ZEAI, I built and tested ideas through experiment after experiment, and completed nine peer reviews. Life got a little harder this year; my inner world was unusually full.",
-  zh: "2026 年是我离开字节跳动、开始自由探索的第一年。从签证、回家陪伴家人，到 experience graph、Verbatim 和 ZEAI，我在一次次实验里做出想法、验证想法；也完成了 9 次同行评审。这一年生活质量有所下降，精神世界却异常充实。"
-} as const;
-
-const YEAR_TIMELINE = [
-  {
-    when: { en: "Jan–Mar", zh: "1–3 月" },
-    text: {
-      en: "I was sorting out my work visa. Once the new visa came through, I started testing the early idea of an experience graph.",
-      zh: "我在办工作签证，拿到签证后开始验证 experience graph 的初步想法。"
-    }
-  },
-  {
-    when: { en: "Apr–early Jul", zh: "4 月–7 月初" },
-    text: {
-      en: "I went back home and spent three relaxed months with my child and my parents.",
-      zh: "我回老家，和孩子、父母度过了放松的三个月。"
-    }
-  },
-  {
-    when: { en: "From early Jul", zh: "7 月初起" },
-    text: {
-      en: "Back in the US, I moved to a lower-cost state and got back to work, going from experience graph to Verbatim and then ZEAI.",
-      zh: "回到美国，把家搬到生活成本更低的州，重新投入工作，从 experience graph 延伸到 Verbatim，再到 ZEAI。"
-    }
-  }
-] as const;
+import { WRAP_WORDS } from "@/lib/wrap2026";
+import { dayLabel, dayRange, getYearReview } from "@/lib/year2026";
 
 const GITHUB_SNAPSHOT_LABEL = "Public GitHub activity, snapshot 2026-12-16";
 
 const YEAR_PROJECT_IDS = ["zeai", "verbatim", "site"] as const;
-
-function pick(lang: Lang, copy: { en: string; zh: string }) {
-  return lang === "zh" ? copy.zh : copy.en;
-}
 
 function MotionLine({ i, rule = false, children }: { i: number; rule?: boolean; children: React.ReactNode }) {
   return (
@@ -105,11 +63,8 @@ export default function Year2026Page() {
     undefined
   );
   const maxColumn = topColumn?.count ?? 1;
-  const busiestPosts =
-    year.months.find((group) => group.year === year.busiest.year && group.month === year.busiest.month)
-      ?.posts ?? [];
   const category = (cat: (typeof year.columns)[number]["category"]) => d.categories[cat];
-  const monthNameText = monthName(year.busiest.month, lang);
+  const words = WRAP_WORDS[lang];
   let line = 0;
   const writingMonths = year.months.map((group) => {
     const labelI = line;
@@ -137,7 +92,11 @@ export default function Year2026Page() {
             <YearChars className="yir-swap-fill" />
             <YearChars className="yir-swap-line" hidden />
           </h1>
-          <YearSlot text={pick(lang, YEAR_KEYWORD)} className="yir-keyword" />
+          <p className="yir-keyword" aria-label={words.join(" ")}>
+            {words.map((word) => (
+              <span key={word}>{word}</span>
+            ))}
+          </p>
           <div className="yir-rule" aria-hidden="true" />
         </div>
       </section>
@@ -186,31 +145,6 @@ export default function Year2026Page() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="yir-spread yir-scene yir-october">
-        <div className="yir-rise">
-          <div className="yir-stage">
-          <p className="yir-bgnum" aria-hidden="true">
-            10
-          </p>
-          <div className="yir-figure">
-            <p className="yir-month yir-swap">
-              <span className="yir-swap-fill">{monthNameText}</span>
-              <span className="yir-swap-line" aria-hidden="true">
-                {monthNameText}
-              </span>
-            </p>
-            <h2 className="yir-caption">{r.busiest}</h2>
-          </div>
-          <div className="yir-list">
-            <YearPostList posts={busiestPosts} lang={lang} category={category} />
-            <p className="yir-reading">
-              <MotionLine i={busiestPosts.length}>{r.readingLine(year.readingMinutes)}</MotionLine>
-            </p>
-          </div>
-        </div>
         </div>
       </section>
 
@@ -278,31 +212,10 @@ export default function Year2026Page() {
         </div>
       </section>
 
-      <section className="yir-spread yir-timeline">
-        <p className="yir-tl-lead">
-          <span className="yir-line">
-            <span className="yir-row">{pick(lang, YEAR_LEAD)}</span>
-          </span>
-        </p>
-        {YEAR_TIMELINE.map((item) => (
-          <div key={item.when.en} className="yir-tl">
-            <span className="yir-line">
-              <span className="yir-row yir-tl-row">
-                <p className="yir-tl-when">{pick(lang, item.when)}</p>
-                <p className="yir-tl-text">{pick(lang, item.text)}</p>
-              </span>
-            </span>
-          </div>
-        ))}
-      </section>
+      <YearWrap lang={lang} />
 
       <section className="yir-spread yir-close">
         <div className="yir-close-copy">
-          <span className="yir-line">
-            <span className="yir-row">
-              <YearSlot text={pick(lang, YEAR_RETRO)} className="yir-retro" />
-            </span>
-          </span>
           <p className="yir-back">
             <Link href="/writing">{r.back}</Link>
           </p>
