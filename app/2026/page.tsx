@@ -84,7 +84,7 @@ function Title({
   id: string;
   shape: number;
   color: string;
-  children: string;
+  children: React.ReactNode;
 }) {
   return (
     <h2 className="rev-title" id={id}>
@@ -413,7 +413,13 @@ export default function Year2026Page() {
 
       <section className="rev-sec rev-sec-col" aria-labelledby="top5">
         <Title id="top5" shape={4} color="var(--rev-green)">
-          {say(lang, WRAP_DONE_TITLE)}
+          {lang === "en" ? (
+            <>
+              What I got done <span className="rev-keep">(Top 5)</span>
+            </>
+          ) : (
+            say(lang, WRAP_DONE_TITLE)
+          )}
         </Title>
         <ol className="rev-top5">
           {done.map((item, index) => (
@@ -468,7 +474,13 @@ export default function Year2026Page() {
 
       <section className="rev-sec rev-sec-col" aria-labelledby="skills">
         <Title id="skills" shape={0} color="var(--rev-pink)">
-          {say(lang, WRAP_SKILLS_TITLE)}
+          {lang === "en" ? (
+            <>
+              How my skills changed: start vs <span className="rev-keep">end of year</span>
+            </>
+          ) : (
+            say(lang, WRAP_SKILLS_TITLE)
+          )}
         </Title>
         <div className="rev-skills">
           <div className="rev-sk rev-sk-a">

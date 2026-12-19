@@ -308,6 +308,10 @@
   position: relative;
 }
 
+.rev-keep {
+  white-space: nowrap;
+}
+
 .rev-title-blob {
   width: 1.9em;
   height: 1.9em;
@@ -983,7 +987,8 @@
 }
 
 .rev-retro {
-  max-width: 30ch;
+  /* Figtree's ch is wider than Québec's, so 26ch lands on Pomelo's English breaks. */
+  max-width: 26ch;
   margin: 0;
   font-size: clamp(24px, 3vw, 38px);
   font-weight: 700;
@@ -1002,6 +1007,12 @@ html:lang(zh-CN) .rev-verdict {
 html:lang(zh-CN) .rev-retro {
   max-width: 26rem;
   font-size: clamp(20px, 2.2vw, 28px);
+}
+
+@media (width <= 420px) {
+  html:lang(en) .rev-retro {
+    max-width: 320px;
+  }
 }
 
 @media (width <= 1000px) {
