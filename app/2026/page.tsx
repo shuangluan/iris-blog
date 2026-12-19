@@ -1,0 +1,226 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ContribGrid } from "@/components/ContribGrid";
+import { YearPostList } from "@/components/YearPostList";
+import { YearWrap } from "@/components/YearWrap";
+import github from "@/data/github-2026.json";
+import { t, monthYear } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { PROJECTS } from "@/lib/projects";
+import { pageMeta } from "@/lib/site";
+import { WRAP_WORDS } from "@/lib/wrap2026";
+import { dayLabel, dayRange, getYearReview } from "@/lib/year2026";
+
+const GITHUB_SNAPSHOT_LABEL = "Public GitHub activity, snapshot 2026-12-16";
+
+const YEAR_PROJECT_IDS = ["zeai", "verbatim", "site"] as const;
+
+function MotionLine({ i, rule = false, children }: { i: number; rule?: boolean; children: React.ReactNode }) {
+  return (
+    <span className="yir-line" style={{ ["--i" as string]: String(i) }}>
+      <span className="yir-row">
+        {rule ? <span className="yir-join" aria-hidden="true" /> : null}
+        {children}
+      </span>
+    </span>
+  );
+}
+
+function YearChars({ className, hidden = false }: { className: string; hidden?: boolean }) {
+  return (
+    <span className={className} aria-hidden={hidden ? true : undefined}>
+      <span className="yir-ch yir-ch-a">2</span><span className="yir-ch yir-ch-b">0</span><span className="yir-ch yir-ch-a">2</span><span className="yir-ch yir-ch-b">6</span>
+    </span>
+  );
+}
+
+export function generateMetadata(): Metadata {
+  const lang = getLang();
+  const year = getYearReview(lang);
+  const title = lang === "zh" ? "2026 年度回顾" : "2026 in Review";
+  const description =
+    lang === "zh"
+      ? `${year.pieces} 篇文章，阅读 ${year.readingMinutes} 分钟，以及截至 ${github.snapshot} 的公开 GitHub 活动。`
+      : `${year.pieces} posts, ${year.readingMinutes} minutes of reading, and public GitHub activity snapshotted ${github.snapshot}.`;
+  return pageMeta({
+    title,
+    description,
+    path: "/2026",
+    locale: lang === "zh" ? "zh" : "en"
+  });
+}
+
+export default function Year2026Page() {
+  const lang = getLang();
+  const d = t(lang);
+  const r = d.review;
+  const year = getYearReview(lang);
+  const projects = YEAR_PROJECT_IDS.map((id) => PROJECTS.find((project) => project.id === id)).filter(
+    (project): project is (typeof PROJECTS)[number] => Boolean(project)
+  );
+  const topColumn = year.columns.reduce<(typeof year.columns)[number] | undefined>(
+    (best, column) => (!best || column.count > best.count ? column : best),
+    undefined
+  );
+  const maxColumn = topColumn?.count ?? 1;
+  const category = (cat: (typeof year.columns)[number]["category"]) => d.categories[cat];
+  const words = WRAP_WORDS[lang];
+  let line = 0;
+  const writingMonths = year.months.map((group) => {
+    const labelI = line;
+    line += 1;
+    const start = line;
+    line += group.posts.length;
+    return { group, labelI, start };
+  });
+  const facts = [
+    r.contributionsLine(github.contributions, github.activeDays),
+    r.busiestDayLine(github.busiestDay.count, dayLabel(github.busiestDay.date, lang)),
+    r.streakLine(
+      github.longestStreak.days,
+      dayRange(github.longestStreak.from, github.longestStreak.to, lang)
+    ),
+    r.repos(github.publicRepos, github.forks),
+    r.stars(github.stars, github.topRepo.name, github.topRepo.stars)
+  ];
+
+  return (
+    <div className="yir">
+      <section className="yir-spread yir-scene yir-cover" style={{ ["--pin" as string]: "100svh" }}>
+        <div className="yir-stage">
+          <h1 className="yir-year yir-swap">
+            <YearChars className="yir-swap-fill" />
+            <YearChars className="yir-swap-line" hidden />
+          </h1>
+          <p className="yir-keyword" aria-label={words.join(" ")}>
+            {words.map((word) => (
+              <span key={word}>{word}</span>
+            ))}
+          </p>
+          <div className="yir-rule" aria-hidden="true" />
+        </div>
+      </section>
+
+      <section className="yir-spread">
+        <div className="yir-figure yir-sticky">
+          <p className="yir-ghost" aria-hidden="true">
+            {year.pieces}
+          </p>
+          <p className="yir-num yir-reveal">{year.pieces}</p>
+          <h2 className="yir-caption">{r.writing}</h2>
+          <p className="yir-aside">{r.pagesLine(year.pages, year.bilingual)}</p>
+        </div>
+        <div className="yir-list">
+          {writingMonths.map(({ group, labelI, start }) => (
+            <section key={`${group.year}-${group.month}`} className="yir-month-group">
+              <h3 className="yir-month-label">
+                <MotionLine i={labelI}>
+                  {monthYear(`${group.year}-${String(group.month).padStart(2, "0")}-01`, lang)}
+                </MotionLine>
+              </h3>
+              <YearPostList posts={group.posts} lang={lang} category={category} start={start} />
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <section className="yir-spread">
+        <div className="yir-figure">
+          <p className="yir-num yir-reveal">{topColumn?.count ?? 0}</p>
+          <h2 className="yir-caption">{topColumn ? d.categories[topColumn.category] : r.columns}</h2>
+        </div>
+        <div className="yir-list">
+          <h2 className="yir-label">{r.columns}</h2>
+          <ul className="yir-bars">
+            {year.columns.map((column, index) => (
+              <li key={column.category} className="yir-bar-line" style={{ ["--i" as string]: String(index) }}>
+                <span className="yir-bar-label">{d.categories[column.category]}</span>
+                <span className="yir-bar-track">
+                  <span
+                    className="yir-bar"
+                    style={{ ["--w" as string]: String(column.count / maxColumn) }}
+                  />
+                  <span className="yir-bar-count">{column.count}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="yir-spread">
+        <div className="yir-figure">
+          <p className="yir-num yir-reveal">{projects.length}</p>
+          <h2 className="yir-caption">{r.projects}</h2>
+        </div>
+        <ul className="yir-list yir-projects">
+          {projects.map((project, index) => {
+            const external = project.url?.startsWith("http");
+            return (
+              <li key={project.id} className="yir-project">
+                <MotionLine i={index} rule>
+                  <h3 className="yir-project-name">
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noreferrer" : undefined}
+                      >
+                        {project.name[lang]}
+                      </a>
+                    ) : (
+                      project.name[lang]
+                    )}
+                  </h3>
+                  {project.oneLine ? <p className="yir-one">{project.oneLine[lang]}</p> : null}
+                  <p className="yir-meta">
+                    {project.role ? project.role[lang] : null}
+                    {project.role && project.period ? " · " : null}
+                    {project.period ? project.period[lang] : null}
+                  </p>
+                </MotionLine>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="yir-spread yir-scene yir-github" style={{ ["--pin" as string]: "140svh" }}>
+        <div className="yir-stage">
+          <div className="yir-figure">
+            <p className="yir-num yir-swap">
+              <span className="yir-swap-fill">{github.contributions}</span>
+              <span className="yir-swap-line" aria-hidden="true">
+                {github.contributions}
+              </span>
+            </p>
+            <h2 className="yir-caption">{r.github}</h2>
+          </div>
+          <div className="yir-list">
+            <p className="yir-snapshot">{GITHUB_SNAPSHOT_LABEL}</p>
+            <ul className="yir-facts">
+              {facts.map((fact, index) => (
+                <li key={fact}>
+                  <MotionLine i={index} rule>
+                    {fact}
+                  </MotionLine>
+                </li>
+              ))}
+            </ul>
+            <ContribGrid lang={lang} label={GITHUB_SNAPSHOT_LABEL} />
+          </div>
+        </div>
+      </section>
+
+      <YearWrap lang={lang} />
+
+      <section className="yir-spread yir-close">
+        <div className="yir-close-copy">
+          <p className="yir-back">
+            <Link href="/writing">{r.back}</Link>
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

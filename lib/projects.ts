@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
       en: "Building open-source tools for AI content moderation: confidence calibration and cost-aware review routing.",
       zh: "为 AI 内容审核做开源工具：校准模型置信度，按成本分流人工复核。"
     },
-    role: { en: "Founder · solo builder", zh: "创始人 · 独立开发" },
+    role: { en: "Co-founder", zh: "联合创始人" },
     period: { en: "2026 –", zh: "2026 –" },
     url: "https://zeai.ai",
     urlLabel: "zeai.ai",

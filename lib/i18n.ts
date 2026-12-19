@@ -194,6 +194,25 @@ const en = {
     body: "This page isn't on the server. Maybe it never was, or maybe you're early.",
     home: "Home",
     all: "All posts"
+  },
+  review: {
+    homeLink: "2026 in Review →",
+    writing: "Writing",
+    pagesLine: (pages: number, bilingual: number) =>
+      `${pages} ${pages === 1 ? "page" : "pages"} · ${bilingual} bilingual`,
+    columns: "Columns",
+    busiest: "Busiest month",
+    readingLine: (n: number) => `${n} min total`,
+    projects: "Projects",
+    github: "GitHub",
+    contributionsLine: (n: number, days: number) =>
+      `${n} contributions across ${days} days`,
+    busiestDayLine: (n: number, date: string) => `Busiest day ${n} (${date})`,
+    streakLine: (n: number, range: string) => `Longest streak ${n} days (${range})`,
+    repos: (repos: number, forks: number) =>
+      `${repos} public repos, all created in 2026 (${forks} fork)`,
+    stars: (total: number, repo: string, n: number) => `${total} stars total, ${n} on ${repo}`,
+    back: "All writing →"
   }
 };
 
@@ -333,6 +352,23 @@ const zh: Dict = {
     body: "这个页面不在服务器上。也许从来没存在过，也许你来早了。",
     home: "首页",
     all: "全部文章"
+  },
+  review: {
+    homeLink: "2026 年度回顾 →",
+    writing: "写作",
+    pagesLine: (pages: number, bilingual: number) => `${pages} 页 · ${bilingual} 篇双语`,
+    columns: "栏目",
+    busiest: "最忙的月份",
+    readingLine: (n: number) => `共 ${n} 分钟`,
+    projects: "项目",
+    github: "GitHub",
+    contributionsLine: (n: number, days: number) => `${n} 次贡献，分布在 ${days} 天`,
+    busiestDayLine: (n: number, date: string) => `最忙的一天 ${n}（${date}）`,
+    streakLine: (n: number, range: string) => `最长连续 ${n} 天（${range}）`,
+    repos: (repos: number, forks: number) =>
+      `${repos} 个公开仓库，都创建于 2026（${forks} 个 fork）`,
+    stars: (total: number, repo: string, n: number) => `共 ${total} 个 star，其中 ${n} 个在 ${repo}`,
+    back: "全部文章 →"
   }
 };
 
