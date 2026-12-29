@@ -304,10 +304,6 @@ export const WRAP_SKILLS = {
   end: {
     zh: "年末：能一个人把 AI 工具做出来并开源（Skill、CLI、pm-workbench），能跑校准实验、写单作者论文，也能审 IEEE 稿件",
     en: "End of year: able to build AI tools solo and open-source them (Skill, CLI, pm-workbench), run calibration experiments, write a single-author paper, and review IEEE manuscripts"
-  },
-  gap: {
-    zh: "离 AI PM 还差两项核心能力：一是 evals，pm-workbench 至今没跑；二是基于真实用户数据做决策，全年没有一个产品拿到持续的使用数据。会做 AI 产品已经证明了，能判断 AI 产品做得好不好还没有证明",
-    en: "Two core AI PM skills are still missing: first, evals, which pm-workbench still hasn't run; second, making decisions from real user data, since no product got sustained usage data all year. I've proven I can build AI products; I haven't yet proven I can judge whether an AI product is good"
   }
 } as const;
 

@@ -141,9 +141,7 @@ export const REVIEW_EN = {
   ],
   skills: {
     start: "A platform PM at a big tech company, relying on a team to deliver",
-    end: "Able to build AI tools solo and open-source them (Skill, CLI, pm-workbench), run calibration experiments, write a single-author paper, and review IEEE manuscripts",
-    missing:
-      "Two core AI PM skills are still missing: first, evals, which pm-workbench still hasn't run; second, making decisions from real user data, since no product got sustained usage data all year. I've proven I can build AI products; I haven't yet proven I can judge whether an AI product is good"
+    end: "Able to build AI tools solo and open-source them (Skill, CLI, pm-workbench), run calibration experiments, write a single-author paper, and review IEEE manuscripts"
   },
   notes: [
     "Before Q1 ends, finish the first round of evals for pm-workbench and publish the results: build an eval set, define the metrics, run a baseline, and post it on GitHub and X. Done when there is a public eval report",
@@ -222,8 +220,7 @@ export function reviewSkills(lang: Lang) {
   if (lang === "en") return REVIEW_EN.skills;
   return {
     start: WRAP_SKILLS.start.zh,
-    end: WRAP_SKILLS.end.zh,
-    missing: WRAP_SKILLS.gap.zh
+    end: WRAP_SKILLS.end.zh
   };
 }
 
