@@ -60,6 +60,7 @@ export const REVIEW_EN = {
         "Oct: Turned Verbatim into a non-commercial SEO/GEO experiment",
         "Late Oct: The paper started running real experiments. Late Nov: Released zeai-triage as open source",
         "pm-workbench's basic features are mostly done; evals haven't been run",
+        "Dec: Published zeai-triage to PyPI",
         "Dec: After a self-review, my direction narrowed to “platform tools + AI-assisted content moderation”"
       ]
     }

@@ -202,6 +202,7 @@ export const WRAP_QUARTERS: { q: string; zh: string[]; en: string[] }[] = [
       "10 月：Verbatim 改成非商业的 SEO/GEO 实验",
       "10 月底：论文开始跑真实实验。11 月底 zeai-triage 开源发布",
       "pm-workbench 基础功能基本完成，evals 还没跑",
+      "12 月：zeai-triage 发布到 PyPI",
       '12 月：自我复盘之后，方向收敛到"平台工具 + AI 辅助内容审核"'
     ],
     en: [
@@ -209,6 +210,7 @@ export const WRAP_QUARTERS: { q: string; zh: string[]; en: string[] }[] = [
       "Oct: Turned Verbatim into a non-commercial SEO/GEO experiment",
       "Late Oct: The paper started running real experiments. Late Nov: Released zeai-triage as open source",
       "pm-workbench's basic features are mostly done; evals haven't been run",
+      "Dec: Published zeai-triage to PyPI",
       'Dec: After a self-review, my direction narrowed to "platform tools + AI-assisted content moderation"'
     ]
   }
