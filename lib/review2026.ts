@@ -25,7 +25,7 @@ export const REVIEW_EN = {
     { big: "9", text: "IEEE peer reviews", size: 3 },
     { big: "1", text: "paid expert consultation delivered", size: 3 },
     { big: "1", text: "open-source tool released: zeai-triage", size: 3 },
-    { big: "1", text: "consumer product launched, zero promotion, zero downloads", size: 2 }
+    { big: "2", text: "consumer product launched", size: 2 }
   ],
   quarters: [
     {
@@ -60,6 +60,7 @@ export const REVIEW_EN = {
         "Oct: Turned Verbatim into a non-commercial SEO/GEO experiment",
         "Late Oct: The paper started running real experiments. Late Nov: Released zeai-triage as open source",
         "pm-workbench's basic features are mostly done; evals haven't been run",
+        "Dec: Published zeai-triage to PyPI",
         "Dec: After a self-review, my direction narrowed to “platform tools + AI-assisted content moderation”"
       ]
     }
@@ -140,9 +141,7 @@ export const REVIEW_EN = {
   ],
   skills: {
     start: "A platform PM at a big tech company, relying on a team to deliver",
-    end: "Able to build AI tools solo and open-source them (Skill, CLI, pm-workbench), run calibration experiments, write a single-author paper, and review IEEE manuscripts",
-    missing:
-      "Two core AI PM skills are still missing: first, evals, which pm-workbench still hasn't run; second, making decisions from real user data, since no product got sustained usage data all year. I've proven I can build AI products; I haven't yet proven I can judge whether an AI product is good"
+    end: "Able to build AI tools solo and open-source them (Skill, CLI, pm-workbench), run calibration experiments, write a single-author paper, and review IEEE manuscripts"
   },
   notes: [
     "Before Q1 ends, finish the first round of evals for pm-workbench and publish the results: build an eval set, define the metrics, run a baseline, and post it on GitHub and X. Done when there is a public eval report",
@@ -153,7 +152,7 @@ export const REVIEW_EN = {
     "2026 was my first year after leaving ByteDance, a year of free exploration. From the visa process and months at home with family to experience graph, Verbatim and ZEAI, I built and tested ideas through experiment after experiment, and completed nine peer reviews. Life got a little harder this year; my inner world was unusually full."
 } as const;
 
-const KEY_BIG = ["13", "30k+", "11", "9", "1", "1", "1"] as const;
+const KEY_BIG = ["13", "30k+", "11", "9", "1", "1", "2"] as const;
 const KEY_SIZE = [1, 2, 2, 3, 3, 3, 2] as const;
 
 export function reviewWords(lang: Lang) {
@@ -221,8 +220,7 @@ export function reviewSkills(lang: Lang) {
   if (lang === "en") return REVIEW_EN.skills;
   return {
     start: WRAP_SKILLS.start.zh,
-    end: WRAP_SKILLS.end.zh,
-    missing: WRAP_SKILLS.gap.zh
+    end: WRAP_SKILLS.end.zh
   };
 }
 

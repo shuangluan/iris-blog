@@ -511,9 +511,6 @@ export default function Year2026Page() {
             <p {...langOf(skills.end, lang)}>{skills.end}</p>
           </div>
         </div>
-        <p className="rev-missing" {...langOf(skills.missing, lang)}>
-          {skills.missing}
-        </p>
       </section>
 
       <section className="rev-sec rev-sec-col" aria-labelledby="notes">

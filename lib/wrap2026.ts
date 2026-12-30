@@ -136,11 +136,8 @@ export const WRAP_BUBBLES: {
   },
   {
     lines: [
-      { zh: "上架1个", en: "1 consumer " },
-      { zh: "toC产品", en: "product " },
-      { zh: "零推广", en: "launched, " },
-      { zh: "零下载", en: "zero promotion, " },
-      { zh: "", en: "zero downloads" }
+      { zh: "上架2个", en: "consumer " },
+      { zh: "toC产品", en: "product launched" }
     ],
     d: 148,
     x: 0,
@@ -202,6 +199,7 @@ export const WRAP_QUARTERS: { q: string; zh: string[]; en: string[] }[] = [
       "10 月：Verbatim 改成非商业的 SEO/GEO 实验",
       "10 月底：论文开始跑真实实验。11 月底 zeai-triage 开源发布",
       "pm-workbench 基础功能基本完成，evals 还没跑",
+      "12 月：zeai-triage 发布到 PyPI",
       '12 月：自我复盘之后，方向收敛到"平台工具 + AI 辅助内容审核"'
     ],
     en: [
@@ -209,6 +207,7 @@ export const WRAP_QUARTERS: { q: string; zh: string[]; en: string[] }[] = [
       "Oct: Turned Verbatim into a non-commercial SEO/GEO experiment",
       "Late Oct: The paper started running real experiments. Late Nov: Released zeai-triage as open source",
       "pm-workbench's basic features are mostly done; evals haven't been run",
+      "Dec: Published zeai-triage to PyPI",
       'Dec: After a self-review, my direction narrowed to "platform tools + AI-assisted content moderation"'
     ]
   }
@@ -302,10 +301,6 @@ export const WRAP_SKILLS = {
   end: {
     zh: "年末：能一个人把 AI 工具做出来并开源（Skill、CLI、pm-workbench），能跑校准实验、写单作者论文，也能审 IEEE 稿件",
     en: "End of year: able to build AI tools solo and open-source them (Skill, CLI, pm-workbench), run calibration experiments, write a single-author paper, and review IEEE manuscripts"
-  },
-  gap: {
-    zh: "离 AI PM 还差两项核心能力：一是 evals，pm-workbench 至今没跑；二是基于真实用户数据做决策，全年没有一个产品拿到持续的使用数据。会做 AI 产品已经证明了，能判断 AI 产品做得好不好还没有证明",
-    en: "Two core AI PM skills are still missing: first, evals, which pm-workbench still hasn't run; second, making decisions from real user data, since no product got sustained usage data all year. I've proven I can build AI products; I haven't yet proven I can judge whether an AI product is good"
   }
 } as const;
 

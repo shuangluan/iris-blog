@@ -1,7 +1,7 @@
 // Build-time Noto Serif SC subset (weights 400 and 600 only).
-// Corpus + CJK punctuation. Regenerates when the scanned characters change.
-// Output is committed; if the hash matches, this is a no-op (Vercel does not
-// need fonttools on a clean tree).
+// Corpus + CJK punctuation. Regenerates when the scanned character set changes.
+// Frequency-only copy edits do not reshuffle chunks. Output is committed; if
+// the hash matches, this is a no-op (Vercel does not need fonttools on a clean tree).
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const VERSION = "2";
+const VERSION = "3";
 const OUT_DIR = path.join(ROOT, "public", "fonts");
 const CSS_PATH = path.join(ROOT, "app", "cjk-faces.css");
 const HASH_PATH = path.join(OUT_DIR, "cjk-subset.hash");
@@ -80,8 +80,10 @@ function groupsFor(han) {
   return groups;
 }
 
-function hashOf(groups) {
-  const body = groups.map((g) => g.join(",")).join("\n");
+function hashOf(han) {
+  // Hash the character set, not frequency order. A copy edit that only changes
+  // counts must not rewrite app/cjk-faces.css or the committed font chunks.
+  const body = [...han].sort((a, b) => a - b).join(",");
   return createHash("sha256").update(`${VERSION}\n${body}`).digest("hex");
 }
 
@@ -95,7 +97,7 @@ function outputsPresent() {
 
 const han = collectHan();
 const groups = groupsFor(han);
-const hash = hashOf(groups);
+const hash = hashOf(han);
 const prev = fs.existsSync(HASH_PATH) ? fs.readFileSync(HASH_PATH, "utf8").trim() : "";
 
 if (prev === hash && outputsPresent()) {
