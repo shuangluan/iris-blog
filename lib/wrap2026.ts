@@ -136,11 +136,8 @@ export const WRAP_BUBBLES: {
   },
   {
     lines: [
-      { zh: "上架1个", en: "1 consumer " },
-      { zh: "toC产品", en: "product " },
-      { zh: "零推广", en: "launched, " },
-      { zh: "零下载", en: "zero promotion, " },
-      { zh: "", en: "zero downloads" }
+      { zh: "上架2个", en: "consumer " },
+      { zh: "toC产品", en: "product launched" }
     ],
     d: 148,
     x: 0,

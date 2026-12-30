@@ -25,7 +25,7 @@ export const REVIEW_EN = {
     { big: "9", text: "IEEE peer reviews", size: 3 },
     { big: "1", text: "paid expert consultation delivered", size: 3 },
     { big: "1", text: "open-source tool released: zeai-triage", size: 3 },
-    { big: "1", text: "consumer product launched, zero promotion, zero downloads", size: 2 }
+    { big: "2", text: "consumer product launched", size: 2 }
   ],
   quarters: [
     {
@@ -152,7 +152,7 @@ export const REVIEW_EN = {
     "2026 was my first year after leaving ByteDance, a year of free exploration. From the visa process and months at home with family to experience graph, Verbatim and ZEAI, I built and tested ideas through experiment after experiment, and completed nine peer reviews. Life got a little harder this year; my inner world was unusually full."
 } as const;
 
-const KEY_BIG = ["13", "30k+", "11", "9", "1", "1", "1"] as const;
+const KEY_BIG = ["13", "30k+", "11", "9", "1", "1", "2"] as const;
 const KEY_SIZE = [1, 2, 2, 3, 3, 3, 2] as const;
 
 export function reviewWords(lang: Lang) {
