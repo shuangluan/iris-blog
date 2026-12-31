@@ -1,0 +1,151 @@
+---
+title: "From platform PM to solo builder: a public record of shipping my first open-source tool"
+description: "Perspective API shuts down at the end of 2026, and teams that moderate with it have to switch models and re-pick their thresholds. I spent two weeks of evenings turning that problem into an open-source tool, zeai-triage. This is a full record and retrospective, from choosing the problem to scoping, release, and outreach."
+date: 2026-12-29
+category: case-study
+tags: ["ZEAI", "open-source", "trust-and-safety", "content-moderation", "build-in-public", "solo-build"]
+lang: en
+translationKey: zeai-triage-launch
+---
+
+> _The short version: I used to write PRDs on a platform and cut scope with twenty engineers. Now I define the problem, write the code, ship it, and find users myself. zeai-triage is the first open-source tool I've released as a solo builder. It helps moderation teams recalibrate scores and pick thresholds from the cost of each kind of mistake when they switch models. This post records the decisions I made, which platform habits carried over, and what I had to learn fresh._
+
+| Project | My role | Status |
+|---|---|---|
+| [zeai-triage](https://github.com/zeai-ai/zeai-triage), ZEAI's first open-source tool | Solo: problem definition, all code (15 commits), release, outreach | PyPI 0.1.1, research preview, Apache-2.0 |
+
+## Why this problem
+
+Google's Perspective API is a toxicity-scoring service used by many communities, news comment sections, and open-source comment systems. Google has announced it will no longer be in service after 2026. Every team that relies on it has to switch to a new model by the end of the year.
+
+Switching the model is the easy part. The threshold is the hard part.
+
+A team might have a rule like: hide a comment when its toxicity score is above 0.8. That 0.8 was tuned on the old model over time. It encodes the team's judgment about what it costs to wrongly hide a normal comment versus letting an abusive one through. Change the model, and:
+
+**A 0.8 from the old model and a 0.8 from the new one are not the same 0.8.**
+
+The two models score differently, so the same threshold produces very different error rates. Keep the old number and you either hide a lot of legitimate comments or let through content you meant to block.
+
+I spent more than seven years building products at a large content platform, much of it on platforms serving creators, agencies, and ops teams. I saw this happen more than once: the model was upgraded, the operating rules weren't, and the problem only surfaced when users complained. On a platform, a dedicated team catches that. Small teams don't have one.
+
+That's why I picked it as ZEAI's first open-source tool: I had seen the problem firsthand, it had a clear window, and a small tool could solve its most important step.
+
+## From writing PRDs to writing code: what changed
+
+On a platform, my workflow was: write a full PRD, hand it to the tech leads for assessment, cut scope in a weekly meeting, then coordinate with design, QA, ops, and legal. I owned what to build and what not to build. Other people owned how.
+
+Working alone, all of those roles still exist. They're all me now. The biggest changes:
+
+- **Scope is cut against my own time instead of engineers' hours.** A requirement used to be weighed against twenty people's schedules. Now it's weighed against two or three hours of my own. The standard is the same, but every "should we build this" is more concrete.
+- **I still write a PRD. It's just shorter.** I start with one page: the problem, the target user, what's in, what's explicitly out, and how I'll check it. The first week's commits include an acceptance check that runs each command on synthetic data and verifies the output.
+- **Nobody else tells me "this is risky to ship."** QA and legal used to stop me. Now I have to write the limits down myself, on the second line of the README.
+
+## What I built
+
+zeai-triage is a local command-line tool with three commands: `evaluate`, `select`, and `run`. It does three things:
+
+1. **Calibrates scores:** using the team's own labeled data, it fits an isotonic calibrator to one category's model scores so they behave more like real probabilities.
+2. **Picks a threshold from costs:** the team enters what a wrongly hidden comment and a missed comment each cost, and the tool finds the threshold that minimizes total cost (FP × false-positive cost + FN × false-negative cost) on a held-out split.
+3. **Writes reports:** plain JSON and CSV, easy to archive, compare, and review.
+
+Installing takes one line:
+
+```bash
+pip install zeai-triage
+zeai-triage --help
+```
+
+An illustrative example: if a community decides that missing a personal attack costs five times as much as hiding a normal comment, the best threshold lands noticeably lower than it would if both mistakes counted the same. That judgment belongs to the team. The tool just does the math.
+
+## Key decisions
+
+Most of these came from habits I built as a platform PM.
+
+### 01 · Fully offline
+
+**Options:** a hosted service where users upload data and view web reports, or a local tool.
+
+**What I chose:** local only. No network calls, no model APIs, no uploads, no telemetry.
+
+**Why:** moderation data is about as sensitive as data gets: users' own words and the platform's judgments about them. I've built collaboration tools between agencies and ops teams, and data access is usually the first question a B2B customer asks. For a new tool, "send me your data" is a hard request to say yes to. Running offline lowers the trust bar as far as it goes. You can read the code before you run it, and your data never leaves your machine.
+
+### 02 · Labeled a research preview, in writing
+
+**Options:** present it as production-ready, or state its limits plainly.
+
+**What I chose:** the second line of the README says it's a research preview with no SLA, for local research evaluation, and should not be used to make production moderation decisions.
+
+**Why:** a project maintained by one person can't promise production reliability, and a bad moderation threshold hurts real users directly. Putting the limits first is how I take responsibility for the people using it. The feedback template also asks users not to paste real moderation text into public issues.
+
+### 03 · Scope cut to one category
+
+**What I wanted to build:** multiple categories, multi-model routing simulation, automatic old-versus-new model comparison and threshold conversion, duplicate detection, notebooks and charts.
+
+**What shipped:** calibration for one category, cost-based threshold selection, and plain-text reports.
+
+**Why:** the deadline was December 31, and a month late would have been too late. I used the test I always used on platforms: if we don't build this, can people still use the tool? Charts look nice, but a team can decide from a CSV. Automatic threshold conversion between models would be useful, but it needs more assumptions about the models, and done badly it would mislead people. All of these are listed under "not included in this release" in the README.
+
+### 04 · Thresholds from costs, not F1 or a default
+
+**Common approach:** pick the threshold that maximizes F1, or just use 0.5.
+
+**What I chose:** have the team enter the cost of each kind of mistake.
+
+**Why:** F1 assumes a false positive and a false negative matter equally, and almost no community works that way. A kids' community and an adult debate forum tolerate those two errors very differently. Making cost an explicit input asks the team to say that judgment out loud and write it down. That step is worth doing even if they never use my tool.
+
+### 05 · 0.1.1: exact pins replaced with version ranges
+
+When I published 0.1.0, I pinned numpy and scikit-learn to exact versions, thinking that was the safest choice. I soon saw the problem: most people already have other versions installed, and exact pins cause conflicts that make the very first step fail.
+
+Two days later I shipped 0.1.1, a packaging-only release: dependency ranges instead of pins, `pip install` shown as the install method on the PyPI page, and a note that the example data isn't in the package and needs a clone of the repository. Not one line of the calculation code changed.
+
+This was my first lesson as a builder. On a platform, the environment is standardized and someone else manages it. With an open-source tool, you're dealing with everyone's different machine.
+
+## Sharing it in public
+
+The code took about two weeks of evenings, from the first commit on November 15 to the GitHub release of v0.1.0 on November 30. I spent most of the following month finding people who were facing this problem.
+
+| Date | Channel | What I did | What I got |
+|---|---|---|---|
+| 12/01 | A curated list of trust & safety open-source tools | Opened a PR adding an "Evaluation & Calibration" section | Waiting for maintainer review |
+| 12/01 | ROOST model community discussions | Asked how teams re-pick thresholds when adopting a new model | Saw how other practitioners approach it |
+| 12/06 | An open-source comment system's issue on the Perspective shutdown | Wrote up a four-step method for re-tuning the threshold | Two later comments built on my points |
+| 12/14 | PyPI | Published 0.1.0, then 0.1.1 on 12/16 | One-line install |
+| 12/14–15 | A Python newsletter, an industry newsletter, Reddit | Submitted and self-promoted | Not featured yet |
+| 12/17 | ROOST Discord | Introduced myself | A community manager welcomed me and gave the repo its first star |
+| 12/26 | An open-source Perspective replacement | Opened a discussion, disclosing that I'm the author | Waiting for replies |
+| 12/29 | 3 related models and datasets on Hugging Face | Opened a discussion on each | Waiting for replies |
+| 12/29 | A blog post about the Perspective shutdown | Left a comment | Awaiting moderation |
+| 12/29 | LinkedIn | Posted about "not the same 0.8" | Just published |
+
+## Where things stand
+
+zeai-triage is a research tool for moderation teams. Its progress depends on whether a team is willing to run it on its own data and tell me what's wrong. By that measure, a month in, it's still very early: there's recognition and discussion in the community, and no outside team has sent usage feedback yet.
+
+One detail in the data is worth recording. In the first two weeks, the repo had 67 clones from 49 unique sources, but only 10 unique visitors viewed the page. A person usually looks at the page before cloning, so most of those clones were probably mirrors, crawlers, and automated tools. I set a rule at the start: stars, clones, and views don't count as signs of use. Only real issues and conversations do. That rule kept me from reading comfort into early numbers.
+
+## Retrospective: which platform habits carried over, and what I had to learn
+
+**What carried over: judging scope and writing down limits.**
+
+Scoping by the business risk of not building something worked for cutting twenty engineers' requirements on a platform, and it works just as well for cutting my own time. Writing down what's out of scope carried over too. In the zeai-triage README, "what's not included" gets as much detail as "what it's for."
+
+**What I had to learn: distribution.**
+
+As a platform PM, users were already there. The creator partnership platform I built had more than ten partner agencies waiting to use it on day one. As a solo builder, no user exists by default, and every conversation has to be earned. That was my biggest shift in thinking this month: building it is half the work. The other half is helping the people who need it find it when they need it.
+
+**Next time, a design partner first.**
+
+I was sure the problem was real, because I had seen it on a platform. But "the problem exists" and "a team is willing to try a new tool right now" are two different things. On the platform, my PRD was backed by interviews with eleven agencies. This time, I didn't talk to a single team in the middle of a migration before writing code. For the next tool, I'll find a team willing to test it with me before I start.
+
+**The best outreach was answering the question well, where the problem was being discussed.**
+
+Out of a dozen channels, what others built on was the method I wrote up in that issue, and that comment barely mentioned the tool. A problem with a deadline also has the most crowded window: many threads were full of pitches for hosted services and migration offerings. In that environment, a careful answer is remembered longer than an announcement. Next time I'll use fewer channels and spend the time in two or three places where people are actually working through the problem, and keep showing up.
+
+## What's next
+
+The Perspective deadline has arrived, and the real migrations and rework often start once the deadline passes. I'll keep maintaining zeai-triage as a research preview, hold off on new features, and focus on finding the first team willing to test it with me.
+
+This is also ZEAI's first step. I want to build a series of open-source tools that help small teams use AI moderation well: calibrating model scores, and deciding by cost which content goes to human review. zeai-triage covers the smallest and most urgent piece.
+
+If your team is moving off Perspective or another moderation model and has to re-pick thresholds, I'd like to hear how you're doing it, whether or not you use this tool. Open an issue on [GitHub](https://github.com/zeai-ai/zeai-triage) or leave a comment below. Please don't paste real moderation content.
